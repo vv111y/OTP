@@ -9,7 +9,7 @@
 | F1 · Foundations | [Conditional secrecy, dated context and authentication limits](docs/foundations.md) and [threat model](docs/threat-model.md) | A proof covering an actual transcript, implementation and feedback |
 | B1 · Capacity | [Reproducible estimates](docs/capacity.md) for text, voice, video and files. The two-way example exhausts authentication material first. | Physical entropy throughput, media life, cost and actual traffic |
 | L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Physical persistence and reliable erasure |
-| L2.1 · Live copies | [Four-step counterexample](experiments/lifecycle/live.py) and [saved-output control](tests/test_live.py) | Independent emission, bounded comparison and hardware behaviour |
+| L2.1–2 · Live copies | [Four-step counterexample](experiments/lifecycle/live.py) and [emission comparison](experiments/lifecycle/emission.py) | Bounded comparison and hardware behaviour |
 | A1.1 and C1 · Text frames | [Byte layout and 56-byte example](specs/communications/envelope.md) with [acceptance rules](specs/authentication/acceptance.md) and [codec tests](tests/test_codec.py) | Authentication bound and durable receiver behaviour |
 | I1.1 · Comparisons | [Application hypotheses](docs/applications.md) with alternatives and ways to challenge each | Matched field measurements or recommendations |
 
@@ -41,15 +41,19 @@ Run `python3 -m unittest discover -s tests -v`. The initial seven tests include 
 
 The lock in `Ledger.reserve` serializes cursor changes in one Python process. The assignment to `cursor` stands in for a successful durable commit before output. Choosing which Python object survives a restore models durability. No disk or secure element is involved. The observer keeps all released intervals across restores and cannot influence the allocator. All snapshots occur between calls and carry no live reservation.
 
-## L2.1 result
+## L2 results
 
 Run `python3 -m experiments.lifecycle.live`. Sender A reserves `[0,3)`, copies its pending state to B, then A and B each use that range for a different operation. The external observer detects both uses while the shared cursor stays at 3. In this model four steps are necessary from empty slots. Only reservation creates a permission, only copying duplicates it and each fresh output consumes one copy.
 
 The slot holds an interval before the operation is chosen. A snapshot after an output can instead copy an immutable saved packet. Sending that packet unchanged is a retransmission. The observer checks this distinction against its own output history. A restart clears local slots and leaves the ledger and observer intact. The model does not infer these events from network bytes.
 
+Run `python3 -m experiments.lifecycle.emission`. Copying the sender **after** an independent check duplicates its permission to emit. Marking the range spent at check time still allows two fresh releases. When the independent component owns both the claim and the release, the second attempt fails. This assumes serialized steps, disjoint reservations and a spent set outside the sender snapshot that cannot roll back.
+
+The [failure controls](tests/test_emission.py) distinguish loss before visible output, which can waste the reservation, from a lost reply after release, when a sender can retransmit its saved packet until restart. Both can produce the same timeout.
+
 ## Next decisions
 
-- **L2.2** will compare independent emission against a split check and action in [experiment 02](docs/02-live-snapshot.md). Keep the counterexample and retransmission controls for L2.3.
+- **L2.3** will measure reuse, progress and wasted capacity across bounded schedules in [experiment 02](docs/02-live-snapshot.md).
 - The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. **A1.2** must independently justify the forgery budget, including repeated attempts against one slot. The placeholder tag carries no authentication guarantee.
 - **B2.1, E1.1 and D1.1** identify the traffic, entropy and trust assumptions that drive feasibility. Recovery, infrastructure, human factors, threat research and replication also have independent starting tasks.
 
