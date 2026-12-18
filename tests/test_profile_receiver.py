@@ -90,6 +90,48 @@ class ProfileReceiverTests(unittest.TestCase):
             self.assertEqual(pairwise, daily['pairwise_payload_bytes'] * days)
             self.assertEqual(frame_bytes, daily['frame_bytes'] * days)
 
+    def test_first_emergency_display_age(self):
+        profile = next(p for p in PROFILES if p['id'] == 'emergency')
+        deadline, limits = profile['deadline_seconds'], profile['rejection_limits']
+        sender, _, inbound = next(domains(profile, attempts=4))
+        texts = cycle_messages(profile)[sender]
+        _, records = trial(inbound, texts)
+        spacing = profile['burst']['spacing_seconds']
+        size = profile['burst']['payload_bytes']
+
+        def exceeded_limits(decision, generated, arrival):
+            first_display = arrival - generated if decision.display is not None else None
+            misses = int(first_display is None or first_display > deadline)
+            stale = int(first_display is not None and first_display > deadline)
+            return misses > limits['max_deadline_misses'], stale > limits['max_stale_displays']
+
+        cases = [(deadline, False, (False, False)), (deadline + 1, False, (True, True)),
+                 (deadline, True, (True, False))]
+        for age, expired, expected in cases:
+            with self.subTest(age=age, expired=expired):
+                receiver, _ = trial(inbound, texts)
+                spent = {}
+                for seq in (1, 2):
+                    generated = seq * spacing
+                    self.assertLess(generated, age)
+                    result = receiver.receive(records[seq])
+                    self.assertEqual(result, Decision('accepted', 4 - seq, (sender, texts[seq])))
+                    self.assertEqual(exceeded_limits(result, generated, generated), (False, False))
+                    spent[seq] = (seq * size, (seq + 1) * size)
+                self.assertEqual(receiver.spent, spent)
+                receiver.expired = expired
+                decision = receiver.receive(records[0])
+                self.assertEqual(exceeded_limits(decision, 0, age), expected)
+                if expired:
+                    self.assertEqual(decision, Decision('expired', 2))
+                    self.assertEqual(receiver.remaining, 2)
+                else:
+                    self.assertEqual(decision, Decision('accepted', 1, (sender, texts[0])))
+                    self.assertEqual(receiver.receive(records[0]), Decision('replay', 1))
+                    self.assertEqual(receiver.remaining, 1)
+                    spent[0] = (0, size)
+                self.assertEqual(receiver.spent, spent)
+
     def test_one_bad_tag_blocks_emergency_follow_up(self):
         profile = next(p for p in PROFILES if p['id'] == 'emergency')
         sender, _, inbound = next(domains(profile, attempts=4))

@@ -25,7 +25,7 @@ The independent ledger in [experiment 01](01-allocation.md) represents a propert
 | Allocator → protected output | A one-use reservation and a definite outcome or an uncertain outcome | A live clone releases two different messages using the same reservation |
 | Trusted device → relay | Opaque bytes and documented public metadata | A marker placed in local plaintext reaches a host log or assistant |
 | Relay → receiver | A bounded, untrusted packet | A malformed packet changes persistent state or consumes arbitrary future material |
-| Receiver → display | An authenticated, fresh message and its verified context | A stale alert appears after restart, or a failed check releases plaintext |
+| Receiver → display | Authenticated text for a previously unused sequence and range, with its locally bound peer. The [age is unknown](../research/endpoints/decisions.md#first-delivery-can-already-be-late). | A delayed first delivery misses its deadline, a replay appears after restart, or a failed check releases plaintext |
 
 A public header is not automatically trustworthy. Unauthenticated lengths need safe parsing limits. Acceptance depends on the authenticated context, replay policy and durable state. Assuming that saving the state and displaying a message are a single operation would hide an important failure boundary.
 

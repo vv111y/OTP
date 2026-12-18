@@ -26,3 +26,19 @@ On **every inbound refusal**, follow the [acceptance rules](../../specs/authenti
 1. Compare the [two timeouts](../lifecycle/live-results.md). Show “Delivery unknown” for both. Loss after claim but before output leaves no retry copy. Loss of the reply after output allows an exact retry until reset clears the copy. Never infer a safe retry from the timeout alone.
 2. Start with two attempts and the [v1 example](../../specs/communications/envelope.md). Supply a failing verdict for an altered tag, then a passing one for the original on the final debit. A reset or expiry after committing sequence 7 and `[32,35)` but before display loses the text. Both entries stay spent. Replay cannot recover it. Never refund a debit. Halt on an uncertain debit or commit.
 3. In a separate run with budget left, deliver unseen sequence 6 over `[29,32)` after 7. Valid text can display once with the age warning. V1 has no timestamp. Repeat from the same initial state with local expiry before arrival. Expect no display and no debit.
+
+## First delivery can already be late
+
+**The current receiver fails the [emergency profile](../../workloads/messages.json) under delay.** The profile permits zero deadline misses and zero stale displays. A warning can help the operator decide what to do, but a late display still counts against both limits.
+
+Run `python3 -m unittest discover -s tests -p test_profile_receiver.py -k first_emergency_display_age -v`. In this [synthetic check](../../tests/test_profile_receiver.py), one station has four verification attempts after 364 idle days. Set time zero at the first alert. Hold sequence 0 while 1 and 2 arrive at 15 and 30 seconds. Both display. Vary only the first arrival of sequence 0 or the local pairing status. The table scores sequence 0 alone.
+
+| First arrival of 0 | Receiver decision | Attempts left | Deadline miss | Stale display |
+| --- | --- | ---: | --- | --- |
+| 90 s, active | Display once | 1 | No | No |
+| 91 s, active | Display once | 1 | Yes | Yes |
+| 90 s, locally expired | Refuse | 2 | Yes | No |
+
+Only the observer knows the generation and arrival times. It scores display at arrival with no processing delay. In both active trials the receiver sees identical bytes and state, accepts the unused range and refuses a subsequent replay without another debit. Sequence order alone cannot tell it which side of the deadline the alert arrived on. Local expiry can suppress a display but cannot deliver a missing alert.
+
+Keep the age warning and seek independent confirmation before acting. Do not rely on this design for time-critical instructions. Revisit that decision only with evidence for both age and timely delivery under the proposed operating assumptions. This check models neither transport nor a physical display.

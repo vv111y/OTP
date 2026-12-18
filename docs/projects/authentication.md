@@ -15,7 +15,7 @@ The same packet and receiver state must lead to a defined decision, including at
 
 ## A2 · Model verification and replay
 
-A synthetic receiver can reject stale traffic without silently losing valid out-of-order messages.
+A synthetic receiver can reject replays and expired contexts while retaining valid out-of-order messages. An [unseen alert can already be too old](../../research/endpoints/decisions.md#first-delivery-can-already-be-late).
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
