@@ -1,9 +1,18 @@
-# Working in otp-lab
+# Working on OTP
 
-Read README.md, PROJECT_STATE.md and the relevant experiment before changing code.
-Run `python3 -m unittest discover -s tests -v` from the repository root. Use Python 3.11+ and the standard library for the initial model.
+## Select one assignment
 
-- Keep experiments reproducible and offline. Model positions, counters and failure events. Never submit keys, pad files, personal messages or device dumps to this repository or to an agent.
-- Specify which state survives each failure. A test oracle can observe all events but cannot rescue the system under test.
-- For changes to a safety property, include a failing control or counterexample and report exactly what was checked. Keep open assumptions visible.
-- Record results and the next bounded task in PROJECT_STATE.md. Do not make deployment claims based on simulation.
+Read the project status in README.md and PROJECT_STATE.md. Recover the current branch, relevant issue and competing changes before editing. Use the requested task ID when supplied. When asked to select work, use `python3 roadmap.py --ready` and check issue ownership. Read `python3 roadmap.py TASK_ID`, the indicated subproject page and only the relevant dependencies. Treat a broad milestone as a planning request until its component tasks are clear.
+
+A worker owns one task, its primary output, associated evidence and narrowly related tests. If asked to coordinate a larger change, partition it by output and dependency. Assign a single integrator to shared documents. Independent work can run in parallel. Keep every public artifact independent of personal circumstances and private data.
+
+## Verify
+
+- Use Python 3.11+ and the standard library for the existing models. Run `python3 roadmap.py --check` and `python3 -m unittest discover -s tests -v` from the root. Run any task-specific reproduction command.
+- Use synthetic inputs. Never include actual pads, private keys, messages, raw device dumps or authentication credentials in prompts, commits or logs.
+- State what survives each failure. A test observer may detect a violation but cannot help the implementation avoid it. Include a negative control when a safety property changes.
+- Do not infer implementation security from a theorem or device properties from simulation. Preserve inconvenient results. If evidence, equipment or a prerequisite is missing, report the specific gap and its impact.
+
+## Handoff
+
+Report the ID, output paths, test results, counterexample or limitation and the next decision. Follow CONTRIBUTING.md for review and task states. The integrator records material results and priorities in PROJECT_STATE.md. Preserve working examples and links when moving a result. Stop at the agreed task boundary unless the assignment explicitly covers multiple tasks.

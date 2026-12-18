@@ -1,0 +1,34 @@
+# V · Independent verification and releases
+
+Can someone outside the implementation team reproduce each result and explain what it proves? Make failures, assumptions and incompatible component combinations visible before integration.
+
+**Boundary.** Own reproducibility, cross-component tests, assurance records and release decisions. A passing test cannot substitute for an independent proof, physical measurement or security audit.
+
+## V1 · Enable independent reproduction
+
+Make the first experiment repeatable from a clean checkout.
+
+| Task | State | Needs | Output | Acceptance check |
+| --- | --- | --- | --- | --- |
+| V1.1 | open | L1.2, B1.2 | `verification/reproduction.md` | Run the original allocation controls and capacity baselines from a clean checkout. Record revision, Python version, commands, expected observations, discrepancies and untested assumptions. |
+| V1.2 | open | V1.1 | `verification/claims.md` | Map each claim in that report to its evidence, owner, remaining assumptions and a falsifying observation. Include an explicitly unsupported claim. |
+
+## V2 · Test component boundaries
+
+Validate the composition separately from each contributor's unit tests.
+
+| Task | State | Needs | Output | Acceptance check |
+| --- | --- | --- | --- | --- |
+| V2.1 | open | V1.2, A3.2, C2.3 | `verification/interoperability.md` | Independently reproduce an accepted frame and refusal. Confirm a cross-direction substitution is rejected and the observer cannot alter allocation. |
+| V2.2 | open | V2.1, F3.2, L3.3, H2.2 | `verification/failure-campaign.md` | Replay a lost response, stale snapshot, interrupted handoff and hostile relay on a named build. Map each failure to a requirement or leave it open. |
+
+## V3 · Review and publish by component
+
+Release research results even when an operational recommendation is withheld.
+
+| Task | State | Needs | Output | Acceptance check |
+| --- | --- | --- | --- | --- |
+| V3.1 | open | V2.2, D3.4, H3.2 | `verification/review.md` | Identify independent reviewers, exact revisions and scope for mathematical, code, physical and usability review. Record unresolved objections and withhold unsupported assurances. |
+| V3.2 | open | V3.1, B3.2, I3.2, C3.3 | `verification/release.md` | Publish a per-use-case decision with test manifests, versioned sources, licenses, reproducible artifacts, limitations, withdrawal criteria and a security contact route. Separate experimental release from operational approval. |
+
+[All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)

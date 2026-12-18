@@ -1,33 +1,47 @@
-# otp-lab
+# OTP
 
-Can two people who occasionally meet in person exchange short messages that stay confidential for decades, even if someone records all traffic today?
+**Open research on one-time pads, secure communications and the protection of critical secrets.**
 
-This repository studies authenticated one-time pads (OTP) and the devices that would handle them. The first experiment tracks **positions only**. It cannot encrypt, send or receive anything. Never use it for real secrets.
+What would it take to send a message that stays private even if every packet is recorded and the observer eventually has unlimited computing power? The mathematics of the ideal one-time pad answers one part. This project investigates the rest, from generating secret material to deciding what a person can safely read on a screen.
 
-## Run the experiment
+[Charter](PROJECT_CHARTER.md) · [Roadmap](ROADMAP.md) · [Current results](PROJECT_STATE.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-Use Python 3.11 or later. No downloads, packages or network access are required.
+> **Experimental.** The current programs model allocation and capacity. They cannot protect a conversation. Keep real keys, pads and private messages out of the repository.
+
+## Explore the research
+
+| If you are interested in… | Start here |
+| --- | --- |
+| AI-assisted cryptography and the limits of prediction | [Perfect secrecy, context and authentication](docs/foundations.md) |
+| Private correspondence, research teams and emergency communications | [Use cases and comparisons](docs/applications.md) |
+| How much material text, files, voice and video actually consume | [One terabyte under five workloads](docs/capacity.md) |
+| An isolated communicator with its own keyboard and display | [Proposed architecture](docs/architecture.md) and [hardware milestones](docs/projects/device.md) |
+| Endpoint compromise, operating-system assistants and human error | [Threat model](docs/threat-model.md) and [endpoint trials](docs/projects/endpoints.md) |
+| Backup recovery, remote access and network security | [Threshold custody](docs/projects/recovery.md) and [hybrid alternatives](docs/projects/infrastructure.md) |
+
+## Run the experiments
+
+Python 3.11 or newer, standard library only. From a checkout of this repository, run the following commands offline.
 
 ```sh
 python3 allocation.py
+python3 capacity.py
 python3 -m unittest discover -s tests -v
 ```
 
-Start with the [experiment specification](docs/01-allocation.md) and [results](PROJECT_STATE.md). A negative control passes when the observer catches a deliberately reproduced overlap. Intervals use half-open bounds, so `[0,4)` accounts for four positions and `[4,7)` starts at the next unused one.
+Watch the first three positions after the sender restores a backup. The local counter releases them again. A ledger outside the backup avoids that particular failure. [What if a copy is made while a send is in progress?](docs/02-live-snapshot.md)
 
-## Why start with recovery?
+The capacity calculation asks a different question. In the two-way voice example, the authentication pool runs out with **100 GB of data material left in each direction**. A bigger data pool alone would buy no extra days.
 
-Imagine a sender backs up a clean device, sends a message and restores the backup. Both the stored pad and the record of which positions were used could return to their original state. Even perfect random material cannot compensate for that mistake. This first model asks exactly which state must survive for the next send to be safe.
+## Take one task
 
-## Research programme
+The [subprojects](ROADMAP.md) have separate milestones, dependencies and evidence requirements. Pick an unclaimed [issue](https://github.com/vv111y/OTP/issues) or inspect the queue locally.
 
-| Track | Decision to make | Evidence required |
-| --- | --- | --- |
-| Allocation and recovery | Can a sender survive crashes, restores and duplicates? | Reproducible counterexamples, explicit trust assumptions and bounded tests |
-| Authentication and delivery | Can the receiver reject tampering, replays and cross-direction confusion? | Reviewed protocol specification, forgery budget and failure traces |
-| Provisioning and custody | Can the parties generate, exchange, account for and retire material safely? | Entropy assessment, custody procedure and evidence for erasure claims |
-| Device isolation | Can an untrusted phone relay messages without seeing plaintext or pads? | Reviewed data paths and hardware experiments with dummy inputs |
-| Practical comparison | Does a dedicated device offer benefits worth its operational costs? | Comparison with maintained hybrid messaging and independently provisioned symmetric keys |
-| Recovery keys | Would threshold sharing improve offline backup recovery? | A separate experiment measuring losses, compromise and recovery with dummy shares |
+```sh
+python3 roadmap.py --ready
+python3 roadmap.py L2.1
+```
 
-The [research charter](PROJECT_CHARTER.md) defines success. The [threat model](docs/threat-model.md) separates confidentiality from the other properties. [Project state](PROJECT_STATE.md) identifies what to run next.
+Contributions can be a proof, counterexample, cost model, specification, implementation, hardware measurement or independent reproduction. A well-supported result against using a one-time pad for an application is welcome. Read the [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md) before sharing data.
+
+The software and original documentation are available under the [MIT license](LICENSE).
