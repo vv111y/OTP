@@ -19,6 +19,7 @@
 | V1.1 · Reproduction | [Allocation and capacity transcripts](verification/reproduction.md) at 75d8cd6 match both baselines. The independent calculation confirms the authentication limit of 15,625 days in the voice example. | Hardware and traffic assumptions, other environments |
 | R1.1 · Archive recovery | [Custody matrix and corrupted-share example](research/recovery/failure-matrix.md) | Share validation, real backup dependencies and reconstruction environment |
 | I1.1 · Comparisons | [Application hypotheses](docs/applications.md) with alternatives and ways to challenge each | Matched field measurements or recommendations |
+| I1.2 · Protocol properties | [Signal, hybrid SSH and WireGuard comparison](research/infrastructure/properties.md), including an optional per-peer secret | Negotiated deployments, operational recovery and metadata measurements |
 
 The [architecture](docs/architecture.md) is a proposal. There is no functioning messenger, entropy device or key recovery utility. The [roadmap](ROADMAP.md) lists independent entry points for these and other research areas.
 
@@ -63,6 +64,6 @@ Run `python3 -m experiments.lifecycle.search`. Through six events, the split des
 ## Next decisions
 
 - The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. The [A1.2 analysis](research/authentication/bounds.md) budgets 4,165 secret bytes per fresh slot in one conservative design. **A2.1** can now test symbolic verdicts and exhaustion. The placeholder tag carries no authentication guarantee.
-- **H1.2** can now define what a person sees on failure. **D1.2** can compare device architectures against the mapped host surfaces. **I1.2** will check infrastructure alternatives. **F2.2** can replay a correction without rewriting the original evidence judgment.
+- **H1.2** can now define what a person sees on failure. **D1.2** can compare device architectures against the mapped host surfaces. **I2.1** and **I2.2** can apply the protocol comparison to storage and network workloads. **F2.2** can replay a correction without rewriting the original evidence judgment.
 
 Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.
