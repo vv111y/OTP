@@ -17,6 +17,8 @@ These are proposed trials. Before each one, publish the workload, adversary, rep
 | VPNs and general web traffic | Advance distribution appears impractical across changing peers. | Demonstrate provisioning for new peers within budget and identify exactly where protection ends. A tunnel to a gateway still leaves the onward path to evaluate. |
 | Compromised endpoints | Separating the relay can contain compromise of the relay alone. | A synthetic plaintext marker reaches the relay's screen, logs, clipboard, backups or AI context. Compromise of trusted input or display invalidates the premise. |
 
+The baseline's emergency result limits that design's use. Study [optional message metadata and coordination](coordination.md) as a separate profile for sender-declared validity, recipient decisions and requested responses. Assess both human and software actors. Publish the baseline's failure even if a later policy handles expired information safely. None of these features guarantees timely delivery.
+
 ## Comparison systems
 
 - **Messaging.** Compare [Signal's hybrid Triple Ratchet](https://signal.org/blog/spqr/) with pre-positioned material. Measure which future messages remain exposed after a temporary compromise ends. Compare [safety numbers](https://support.signal.org/hc/en-us/articles/360007060632-What-is-a-safety-number-and-why-do-I-see-that-it-changed) in person with a known contact and repeat after a key change.

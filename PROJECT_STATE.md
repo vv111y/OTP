@@ -64,6 +64,7 @@ Run `python3 -m experiments.lifecycle.search`. Through six events, the split des
 
 ## Next decisions
 
+- The [message and coordination plan](docs/coordination.md) now separates the core's replay and context checks from authenticated message metadata and optional negotiated policies. Senders may express validity and request responses. Recipients choose how to handle expired or time-uncertain information. C4 records the future specification, implementation and comparison tasks. Existing Sprint 1 evidence and priorities remain intact. The current v1 counterexample still fails the original emergency profile.
 - **A2.2** can now inject failures before and after recording a verified frame. The [receiver](experiments/authentication/receiver.py) assumes serialized calls, trusted callbacks and reliable in-memory state for one inbound context and direction. It receives a fixed attempt budget. The [4,165 secret bytes per fresh text slot](research/authentication/bounds.md) are a design estimate. The symbolic verdicts provide no authentication guarantee.
 - **D1.2** can compare device architectures against the mapped host surfaces. **I2.1** can assess storage now. **I2.2** also needs the media workloads from **B2.2**. **F2.2** can replay a correction without rewriting the original evidence judgment.
 

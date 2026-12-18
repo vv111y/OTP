@@ -33,4 +33,15 @@ Show which parts of the original model survive new formats and participants.
 | C3.2 | open | C3.1 | `experiments/communications/media.py` | Replay voice and video packet traces. Measure deadline misses, pad depletion, jitter and failure under loss for the two named profiles. |
 | C3.3 | open | C2.3, E3.1 | `research/communications/groups.md` | Compare pairwise fan-out and a proposed small-group scheme. Trace a join and departure, material replacement and the limitations of shared-key sender attribution. |
 
+## C4 · Extend message and coordination profiles
+
+Build on the [layer separation](../architecture.md#protocol-layers) and [coordination design direction](../coordination.md). Preserve C1–C3 as separately useful baseline work. These extensions are subsequent work beyond the initial sprint.
+
+| Task | State | Needs | Output | Acceptance check |
+| --- | --- | --- | --- | --- |
+| C4.1 | open | C1.2, A1.1, A1.2 | `specs/communications/message-profile.md` | Specify bounded encoding, authenticated metadata, per-message profile binding, compatibility, unknown optional versus required fields, time units, clock assumptions and deadline boundaries. Include the old text case and delayed messages across versions. Check existing size and authentication bounds. |
+| C4.2 | open | C4.1, C2.1 | `reference/communications/message.py` | Compose the message codec with the protected exchange. Validate structured messages after core commit and before display, response or action. Exercise ordinary text, optional fields, ambiguity and changed metadata. Preserve commit on semantic rejection and baseline acceptance and pad accounting. |
+| C4.3 | open | C4.2 | `experiments/communications/coordination.py` | Model authenticated profile negotiation, independent response requests, recipient decisions and deadlines. Test loss, reordering, stale negotiation, mismatched replies, duplicate requests under fresh slots, interrupted action, restart, absent return paths and resource limits. |
+| C4.4 | open | C4.3, C2.2 | `research/communications/coordination-results.md` | Compare baseline and negotiated workloads. Score timely delivery separately from expired display and action. Record acknowledgment semantics, clock assumptions, costs and metadata leakage. Identify evidence still needed for review. |
+
 [All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)

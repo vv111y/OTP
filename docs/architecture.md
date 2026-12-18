@@ -29,6 +29,20 @@ The independent ledger in [experiment 01](01-allocation.md) represents a propert
 
 A public header is not automatically trustworthy. Unauthenticated lengths need safe parsing limits. Acceptance depends on the authenticated context, replay policy and durable state. Assuming that saving the state and displaying a message are a single operation would hide an important failure boundary.
 
+## Protocol layers
+
+| Layer | Owns | Interface to the next layer |
+| --- | --- | --- |
+| Cryptographic and pad lifecycle | Bounded framing, secrecy and integrity, peer and context binding, unique use, replay checks, verification budget and context eligibility | Verified and committed payload associated with a local peer and context |
+| Message | Versioned format, optional authenticated metadata, content and interpretation | Parsed message with declared meaning and explicit unsupported or unknown fields |
+| Coordination | Participant policies for validity, responses, challenges, deadlines, workflow and action | Decisions, notifications and optional new messages |
+
+The [v1 text frame](../specs/communications/envelope.md) is the baseline. Keep its existing byte layout, tests and acceptance order. A later message profile may use structured UTF-8 inside its protected payload, for example, if the profile is explicitly agreed before interpretation. Ordinary text must remain ordinary text even when it resembles structured metadata. A change to the outer framing or authenticated input would need separate compatibility and authentication analysis.
+
+Separate cryptographic context expiry from the sender's intended message expiry. A replay, invalid tag, expired pairing or uncertain protected state is handled by the core. A genuine, first-delivered message may describe an event that has already ended. Whether to retain, display with a warning, dismiss or act on it belongs to the negotiated application policy and the recipient.
+
+See [message and coordination profiles](coordination.md) for requirements and the C4 work plan in the [communications subproject](projects/communications.md#c4--extend-message-and-coordination-profiles).
+
 ## Keep components independently testable
 
 - **Software.** Communicate through documented inputs, outcomes and synthetic vectors. A symbolic verifier can test state transitions. Only a separately reviewed construction can support a cryptographic claim.
