@@ -19,7 +19,7 @@ The model must detect deliberate reuse and expose its trust assumption.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| L2.1 | open | L1.2 | `experiments/lifecycle/live.py` | Split reservation from emission and reproduce a shortest trace that uses one interval for two distinct operations after cloning. An external observer must detect it. |
+| L2.1 | done | L1.2 | [Live copy model](../../experiments/lifecycle/live.py) | Split reservation from emission and reproduce a shortest trace that uses one interval for two distinct operations after cloning. An external observer must detect it. |
 | L2.2 | open | L2.1 | `experiments/lifecycle/emission.py` | Compare independent emission with a split check and action. Include a lost response, an ordinary success and a saved-packet retransmission. |
 | L2.3 | open | L2.2 | `research/lifecycle/live-results.md` | Enumerate the bounded traces. Record horizon, event alphabet, paths, progress, reuse and wasted capacity. State the required hardware property. |
 
