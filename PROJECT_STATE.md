@@ -13,6 +13,7 @@
 | L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Physical persistence and reliable erasure |
 | L2 · Live copies | [Four-step counterexample](experiments/lifecycle/live.py) and [emission comparison](experiments/lifecycle/emission.py) with [bounded search](research/lifecycle/live-results.md) | Recovery after refusal, hardware behaviour and longer schedules |
 | A1 and C1 · Text frames | [Byte layout and 56-byte example](specs/communications/envelope.md) with [acceptance rules](specs/authentication/acceptance.md) and [codec tests](tests/test_codec.py) | Implementation of authentication and durable receiver behaviour |
+| A2.1 · Symbolic receiver | [Receiver](experiments/authentication/receiver.py) and [tests](tests/test_receiver.py) accept all six orders of three disjoint frames. Two bad tags can exhaust two attempts while leaving the range unused. | Restart, rollback and lifetime budget enforcement across contexts |
 | E1.1 · Entropy sources | [Oscillator and photon models](research/entropy/sources.md) with a predictable stream that passes two health checks | Conditional entropy, device behaviour and throughput |
 | D1.1 · Device boundary | [Provisioning, message paths and failure responses](hardware/design/data-flow.md) | Physical isolation, debugging controls, update and power-loss behaviour |
 | H1 · Endpoint exposure and decisions | [Nine exposure tests](research/endpoints/exposure.md) and [six operator decisions](research/endpoints/decisions.md) covering cancellation, retries and stale alerts | Desktop and mobile observations, malicious-host concealment and usability |
@@ -63,7 +64,7 @@ Run `python3 -m experiments.lifecycle.search`. Through six events, the split des
 
 ## Next decisions
 
-- The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. The [A1.2 analysis](research/authentication/bounds.md) budgets 4,165 secret bytes per fresh slot in one conservative design. **A2.1** can now test symbolic verdicts and exhaustion. The placeholder tag carries no authentication guarantee.
+- **A2.2** can now inject failures before and after recording a verified frame. The [receiver](experiments/authentication/receiver.py) assumes serialized calls, trusted callbacks and reliable in-memory state for one inbound context and direction. It receives a fixed attempt budget. The [4,165 secret bytes per fresh text slot](research/authentication/bounds.md) are a design estimate. The symbolic verdicts provide no authentication guarantee.
 - **D1.2** can compare device architectures against the mapped host surfaces. **I2.1** can assess storage now. **I2.2** also needs the media workloads from **B2.2**. **F2.2** can replay a correction without rewriting the original evidence judgment.
 
 Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.

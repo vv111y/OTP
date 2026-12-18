@@ -19,7 +19,7 @@ A synthetic receiver can reject stale traffic without silently losing valid out-
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| A2.1 | open | A1.2, C1.2 | `experiments/authentication/receiver.py` | Use a symbolic verifier. Model reorder, gaps, duplicate packets, invalid tags and an exhausted verification budget. Show the expected display decision for each. |
+| A2.1 | done | A1.2, C1.2 | [Symbolic receiver](../../experiments/authentication/receiver.py) | Use a symbolic verifier. Model reorder, gaps, duplicate packets, invalid tags and an exhausted verification budget. Show the expected display decision for each. |
 | A2.2 | open | A2.1, L2.3 | `experiments/authentication/restart.py` | Inject failure between verification, recording and display. Exhibit a stale acceptance under rollback and test fail-closed recovery without burning arbitrary ranges on unauthenticated input. |
 
 ## A3 · Check a reference implementation

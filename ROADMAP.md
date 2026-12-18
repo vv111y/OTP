@@ -20,7 +20,7 @@ Choose a **subproject** by the question you can answer. A **milestone** describe
 
 ## How the work fits together
 
-**First software integration.** The [live-snapshot experiment](docs/02-live-snapshot.md) is the next priority for allocation. In parallel, draw up the message envelope (C1.1) and acceptance rules (A1.1). Reconcile the format before writing the codec. A two-party trial needs all three decisions. Demonstrate safe rejection and a normal successful exchange, then repeat it across two processes.
+**First software integration.** In the [live-copy experiment](research/lifecycle/live-results.md), a sender can copy permission to emit even after an independent check. The comparison model keeps the check and release together outside the sender snapshot. The [symbolic receiver](experiments/authentication/receiver.py) applies the [acceptance rules](specs/authentication/acceptance.md) to [v1 frames](specs/communications/envelope.md) in memory. Test restart and rollback (A2.2) before the two-party exchange (C2.1). The later two-process trial (C2.3) also needs the relay experiment and reference tag checks.
 
 **Physical feasibility.** Source estimates, hardware design and endpoint exposure studies can start immediately. Use a disposable bench fixture before drawing conclusions about entropy rate, power loss or data remanence. The cost model consumes these measurements. A simulated counter cannot close a hardware milestone.
 
