@@ -10,7 +10,7 @@ The same packet and receiver state must lead to a defined decision, including at
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| A1.1 | open | F1.2 | `specs/authentication/acceptance.md` | List all fields that require binding, their purpose and the action on failure. Walk through a valid packet, altered direction, expired context and replay. Specify what can be displayed. |
+| A1.1 | done | F1.2 | [Receiver decisions](../../specs/authentication/acceptance.md) | List all fields that require binding, their purpose and the action on failure. Walk through a valid packet, altered direction, expired context and replay. Specify what can be displayed. |
 | A1.2 | open | A1.1 | `research/authentication/bounds.md` | Choose a published construction for review. State its assumptions, independent secret pools, attempt and message-size bounds, lifetime error and exhaustion policy. Include failures and verification feedback. |
 
 ## A2 · Model verification and replay

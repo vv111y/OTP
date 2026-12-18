@@ -10,7 +10,7 @@ Implementers can agree on exactly what travels across the trust boundary.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| C1.1 | open | F1.2 | `specs/communications/envelope.md` | Define one length-delimited text envelope with field widths, units, upper limits and error handling. Mark public, encrypted and authenticated fields and give one synthetic example. |
+| C1.1 | done | F1.2 | [Text envelope v1](../../specs/communications/envelope.md) | Define one length-delimited text envelope with field widths, units, upper limits and error handling. Mark public, encrypted and authenticated fields and give one synthetic example. |
 | C1.2 | open | C1.1, A1.1 | `experiments/communications/codec.py` | Round-trip the example and reject a truncated, ambiguous, oversized or wrong-version packet before requesting protected processing. |
 
 ## C2 · Build the asynchronous reference path
