@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | F1 · Foundations | [Conditional secrecy, dated context and authentication limits](docs/foundations.md) and [threat model](docs/threat-model.md) | A proof covering an actual transcript, implementation and feedback |
 | B1 · Capacity | [Reproducible estimates](docs/capacity.md) for text, voice, video and files. The two-way example exhausts authentication material first. | Physical entropy throughput, media life, cost and actual traffic |
+| B2.1 · Text demand | [Personal, team and emergency profiles](workloads/messages.json) with [pairwise accounting checks](tests/test_workloads.py) | Actual delivery and provisioning costs, loss and retries |
 | L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Physical persistence and reliable erasure |
 | L2.1–2 · Live copies | [Four-step counterexample](experiments/lifecycle/live.py) and [emission comparison](experiments/lifecycle/emission.py) | Bounded comparison and hardware behaviour |
 | A1.1 and C1 · Text frames | [Byte layout and 56-byte example](specs/communications/envelope.md) with [acceptance rules](specs/authentication/acceptance.md) and [codec tests](tests/test_codec.py) | Authentication bound and durable receiver behaviour |
@@ -56,6 +57,6 @@ The [failure controls](tests/test_emission.py) distinguish loss before visible o
 
 - **L2.3** will measure reuse, progress and wasted capacity across bounded schedules in [experiment 02](docs/02-live-snapshot.md).
 - The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. **A1.2** must independently justify the forgery budget, including repeated attempts against one slot. The placeholder tag carries no authentication guarantee.
-- **B2.1, E1.1 and D1.1** identify the traffic, entropy and trust assumptions that drive feasibility. Recovery, infrastructure, human factors and threat research also have independent starting tasks.
+- **E1.1 and D1.1** identify the entropy and trust assumptions needed to evaluate the text profiles. Recovery, infrastructure, human factors and threat research also have independent starting tasks.
 
 Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.
