@@ -42,3 +42,7 @@ Run `python3 -m unittest discover -s tests -p test_profile_receiver.py -k first_
 Only the observer knows the generation and arrival times. It scores display at arrival with no processing delay. In both active trials the receiver sees identical bytes and state, accepts the unused range and refuses a subsequent replay without another debit. Sequence order alone cannot tell it which side of the deadline the alert arrived on. Local expiry can suppress a display but cannot deliver a missing alert.
 
 Keep the age warning and seek independent confirmation before acting. Do not rely on this design for time-critical instructions. Revisit that decision only with evidence for both age and timely delivery under the proposed operating assumptions. This check models neither transport nor a physical display.
+
+## Optional coordination in later profiles
+
+The [coordination plan](../../docs/coordination.md) separates sender-declared message validity from pairing expiry. A later profile can present a genuine expired message with its authenticated expiration and a warning, allowing the recipient to decide how to use it. Show time uncertainty explicitly. An optional requested response can become overdue without revealing why it is missing. These are requirements for an opt-in profile, not behaviour implemented by the baseline receiver. Preserve the original deadline failure above for comparison.

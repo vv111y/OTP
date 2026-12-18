@@ -19,6 +19,10 @@ The project will publish reusable software, open hardware designs, protocols, pr
 
 The [roadmap](ROADMAP.md) gives each subproject its own milestones. The [applications study](docs/applications.md) lists hypotheses and evidence that could reverse them.
 
+## Design principle
+
+Keep the cryptographic and pad-lifecycle core small and stable. Build extensible authenticated messages above it, with optional coordination protocols that communicating actors can agree on and evolve independently. Participants can choose expiration, acknowledgment, challenge-response and other application policies without altering the underlying secrecy and integrity requirements. Study human-to-human, machine-to-machine and agent-to-agent coordination within the existing communications and cybersecurity programme. See the [layer boundaries](docs/architecture.md#protocol-layers).
+
 ## How we decide whether to proceed
 
 Each proposal identifies the protected asset, participants, attacker access, expected secrecy lifetime, replenishment interval and maximum tolerable cost and downtime. Compare like workloads and failure conditions. Set thresholds before testing. Evaluate the amount of future material exposed by a theft as carefully as the amount of past traffic protected.

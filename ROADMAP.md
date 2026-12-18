@@ -18,6 +18,8 @@ Choose a **subproject** by the question you can answer. A **milestone** describe
 | [I · Infrastructure](docs/projects/infrastructure.md) | I1 Compare security properties | I2 Quantify storage and network costs | I3 Publish decision guides |
 | [V · Verification](docs/projects/assurance.md) | V1 Reproduce baseline results | V2 Test component boundaries | V3 Review and publish findings |
 
+**C4 · Message and coordination profiles.** A subsequent communications milestone studies extensible encrypted message metadata and optional negotiated coordination policies. See the [design direction](docs/coordination.md). This does not replace the existing text, media or group milestones.
+
 ## How the work fits together
 
 **First software integration.** In the [live-copy experiment](research/lifecycle/live-results.md), a sender can copy permission to emit even after an independent check. The comparison model keeps the check and release together outside the sender snapshot. The [symbolic receiver](experiments/authentication/receiver.py) applies the [acceptance rules](specs/authentication/acceptance.md) to [v1 frames](specs/communications/envelope.md) in memory. Test restart and rollback (A2.2) before the two-party exchange (C2.1). The later two-process trial (C2.3) also needs the relay experiment and reference tag checks.
