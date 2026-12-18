@@ -10,7 +10,7 @@ For each exposed surface, define the trusted component and the limit of the prop
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| H1.1 | open | F1.2 | `research/endpoints/exposure.md` | Map screen capture, input methods, accessibility, assistant context, notifications, clipboard, logs, crash reports and backups to a synthetic marker test. Include one platform-specific control and its limits. |
+| H1.1 | done | F1.2 | [Endpoint exposure tests](../../research/endpoints/exposure.md) | Map screen capture, input methods, accessibility, assistant context, notifications, clipboard, logs, crash reports and backups to a synthetic marker test. Include one platform-specific control and its limits. |
 | H1.2 | open | H1.1, D1.1 | `research/endpoints/decisions.md` | Sketch what a user sees for unknown identity, new device, invalid tag, low capacity, unavailable storage and a stale alert. Distinguish safe cancellation from retry. |
 
 ## H2 · Exercise an untrusted relay
