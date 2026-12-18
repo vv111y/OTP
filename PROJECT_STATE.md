@@ -10,6 +10,7 @@
 | B1 · Capacity | [Reproducible estimates](docs/capacity.md) for text, voice, video and files. The two-way example exhausts authentication material first. | Physical entropy throughput, media life, cost and actual traffic |
 | L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Physical persistence and reliable erasure |
 | L2.1 · Live copies | [Four-step counterexample](experiments/lifecycle/live.py) and [saved-output control](tests/test_live.py) | Independent emission, bounded comparison and hardware behaviour |
+| A1.1 and C1.1 · Text frames | [Byte layout and 56-byte example](specs/communications/envelope.md) with [acceptance rules](specs/authentication/acceptance.md) | Parsing tests, authentication bound and durable receiver behaviour |
 | I1.1 · Comparisons | [Application hypotheses](docs/applications.md) with alternatives and ways to challenge each | Matched field measurements or recommendations |
 
 The [architecture](docs/architecture.md) is a proposal. There is no functioning messenger, entropy device or key recovery utility. The [roadmap](ROADMAP.md) lists independent entry points for these and other research areas.
@@ -49,7 +50,7 @@ The slot holds an interval before the operation is chosen. A snapshot after an o
 ## Next decisions
 
 - **L2.2** will compare independent emission against a split check and action in [experiment 02](docs/02-live-snapshot.md). Keep the counterexample and retransmission controls for L2.3.
-- **A1.1 and C1.1** can proceed independently. Review their acceptance rule and envelope together before committing to bytes.
+- **C1.2** can now exercise the agreed envelope. **A1.2** must independently justify the forgery budget, including repeated attempts against one slot. The placeholder tag carries no authentication guarantee.
 - **B2.1, E1.1 and D1.1** identify the traffic, entropy and trust assumptions that drive feasibility. Recovery, infrastructure, human factors, threat research and replication also have independent starting tasks.
 
 Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.
