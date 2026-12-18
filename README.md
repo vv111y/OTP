@@ -6,7 +6,7 @@ What would it take to send a message that stays private even if every packet is 
 
 [Charter](PROJECT_CHARTER.md) · [Roadmap](ROADMAP.md) · [Current results](PROJECT_STATE.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-> **Experimental.** The current programs model allocation and capacity. They cannot protect a conversation. Keep real keys, pads and private messages out of the repository.
+> **Experimental.** The current programs model allocation, capacity, framing and receiver decisions. They cannot protect a conversation. Keep real keys, pads and private messages out of the repository.
 
 ## Explore the research
 
@@ -26,12 +26,15 @@ Python 3.11 or newer, standard library only. From a checkout of this repository,
 ```sh
 python3 allocation.py
 python3 capacity.py
+python3 -m experiments.authentication.receiver
 python3 -m unittest discover -s tests -v
 ```
 
-Watch the first three positions after the sender restores a backup. The local counter releases them again. A ledger outside the backup avoids that particular failure. [What if a copy is made while a send is in progress?](docs/02-live-snapshot.md)
+Watch the first three positions after the sender restores a backup. The local counter releases them again. A ledger outside the backup avoids that particular failure. A [copy made during a send](research/lifecycle/live-results.md) can still duplicate permission to release the same positions.
 
 The capacity calculation asks a different question. In the two-way voice example, the authentication pool runs out with **100 GB of data material left in each direction**. A bigger data pool alone would buy no extra days.
+
+The [receiver demo](experiments/authentication/receiver.py) shows what reaches the display when packets arrive out of order. A bad tag costs one attempt and leaves the range free. The original can still display on the last attempt. Two failures can block it entirely. The demo supplies synthetic verdicts and plaintext.
 
 ## Take one task
 
