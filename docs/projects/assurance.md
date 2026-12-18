@@ -10,7 +10,7 @@ Make the first experiment repeatable from a clean checkout.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| V1.1 | open | L1.2, B1.2 | `verification/reproduction.md` | Run the original allocation controls and capacity baselines from a clean checkout. Record revision, Python version, commands, expected observations, discrepancies and untested assumptions. |
+| V1.1 | done | L1.2, B1.2 | [Clean-checkout reproduction](../../verification/reproduction.md) | Run the original allocation controls and capacity baselines from a clean checkout. Record revision, Python version, commands, expected observations, discrepancies and untested assumptions. |
 | V1.2 | open | V1.1 | `verification/claims.md` | Map each claim in that report to its evidence, owner, remaining assumptions and a falsifying observation. Include an explicitly unsupported claim. |
 
 ## V2 · Test component boundaries
