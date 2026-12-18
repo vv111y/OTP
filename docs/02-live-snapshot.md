@@ -4,7 +4,11 @@
 
 What happens if a live memory image is copied after a sender has obtained a reservation but before it releases any output? The assumption that snapshots only happen between calls no longer holds. Both copies may already possess permission to emit the same interval.
 
-## Task
+## Contributions
+
+This is milestone [L2](projects/lifecycle.md). Take **one task per change**. L2.1 covers steps 1–2 and the distinction in step 5. L2.2 covers step 3 and tests the saved-packet case. L2.3 covers step 4 and the decision note. Keep the observer independent throughout.
+
+## Acceptance criteria
 
 1. Keep the original simulator as a regression baseline. Add a separate stepwise model with at most two senders, one synthetic pad, a shared ledger and an external observer. Model reserving, copying live state, releasing output, losing a response and restarting.
 2. Produce the shortest trace that duplicates an interval with a monotonic reservation counter and a clonable pending reservation. Check the trace with an independent observer.

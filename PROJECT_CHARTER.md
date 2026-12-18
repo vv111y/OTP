@@ -1,25 +1,37 @@
-# Research charter
+# OTP research charter
 
-**Started 2026-12-18 · Experimental · Synthetic data only**
+**Public, open-source research and engineering · Founded 18 December 2026 · [MIT](LICENSE)**
 
-## Intended use
+## Mission
 
-Two trusted correspondents meet in person before separating. Later they exchange low-volume, high-value text over a relay they do not trust. The value of secrecy may outlast the algorithms used by today's services. The proposed device has its own display and input. Physical provisioning, device construction and the choice of transport remain open questions.
+Develop, implement and independently evaluate ways to protect communications and critical secrets when an adversary can record traffic today, make better predictions about people and eventually overcome some computational assumptions. Ask which parts of a system can offer information-theoretic guarantees, what has to be trusted to obtain them and when established computational alternatives give better protection in practice.
 
-The research asks when an authenticated OTP system would justify its cost and risk. Assess it against a maintained hybrid end-to-end messenger and a system with an independently provisioned symmetric secret. Include the effect of losing a device containing future key material. Evaluate recovery-key custody separately.
+The project will publish reusable software, open hardware designs, protocols, proofs, counterexamples, experiments and operational guidance. A useful outcome can be a device, an independently usable component, or evidence that a proposed application is a poor fit.
 
-## Criteria for a viable design
+## What belongs in the project
 
-1. State the confidentiality assumptions, message-length leakage and maximum traffic volume. Account for fresh authentication material, gaps and losses along with payload.
-2. Demonstrate how senders avoid reusing any pad position across failures. Include restoration of old persistent state, pre-output snapshots and cloned devices. When usage is uncertain, stop or retire the affected material.
-3. Specify independent authentication, replay handling and what a recipient actually sees after corruption, delay or loss. Quantify forgery risk across the expected lifetime.
-4. Show what trusted hardware, human checks and operational costs remain. Record where compromising one endpoint exposes future messages.
-5. Obtain independent cryptographic and implementation review before considering real traffic. A simulation establishes only what follows from its assumptions.
+1. **Foundations and changing threats.** Track verified developments in AI-assisted security research, quantum computing and cryptography. Separate assumptions and theoretical results from demonstrated effects on deployed systems. Explain what perfect secrecy covers when observers know the context. Quantify integrity and freshness separately.
+2. **Pad supply and lifetime.** Study physical randomness, conservative entropy estimates, conditioning, continuous health checks, offline generation, trusted distribution, replenishment and chain of custody. Test capacity and cost from short texts to sustained media. Design for unique use, rollback resistance, reliable retirement and the limits of secure erasure.
+3. **Communication systems.** Build reference software and interoperable prototypes for authenticated messages, alerts, files, voice and video. Compare direct exchange, delayed delivery and untrusted relays. Start with a pair who can meet in person. Extend the study to small groups, changing membership and emergency use after long inactivity.
+4. **Dedicated devices and human operation.** Pursue a minimal, auditable device with dedicated input and display, physical entropy, hardware-enforced allocation and offline provisioning. Evaluate the boundary with a networked phone or computer, including OS assistants, logs, screenshots, backups and updates. Test what people can actually verify and how they recover from mistakes.
+5. **Cybersecurity beyond messaging.** Study key custody, offline recovery and threshold sharing separately from data encryption. Evaluate storage, remote administration, VPNs and general network traffic. Compare pure pads, independently provisioned symmetric secrets, post-quantum key establishment and hybrid systems. Identify how a product or operator could use each finding.
+6. **Assurance and public release.** Publish reproducible evidence, including failures, uncertainty and cost. Seek independent mathematical, implementation, hardware and usability review. Report the conditions under which an adversary could still learn content, impersonate a sender or prevent delivery.
 
-## Decision rule
+The [roadmap](ROADMAP.md) gives each subproject its own milestones. The [applications study](docs/applications.md) lists hypotheses and evidence that could reverse them.
 
-Proceed from models to a dummy-data bench prototype only if there is a credible way to maintain unique allocation offline and authenticate messages with bounded risk. If that requires continuous connectivity, unverified erasure or unrealistic user discipline, record the limitation and evaluate a smaller use case. A finding that deployment is impractical is a useful result.
+## How we decide whether to proceed
 
-## Scope
+Each proposal identifies the protected asset, participants, attacker access, expected secrecy lifetime, replenishment interval and maximum tolerable cost and downtime. Compare like workloads and failure conditions. Set thresholds before testing. Evaluate the amount of future material exposed by a theft as carefully as the amount of past traffic protected.
 
-Exclude general internet tunnelling, bulk disk encryption and production deployment from the initial study. Keep the components independent so that failure-analysis tools can be reused with other key-management designs. No production keys, account access, private messages or hardware changes are needed.
+| Decision | Evidence needed | If the evidence falls short |
+| --- | --- | --- |
+| Adopt an idea for simulation | Explicit assumptions, failure case, observable outcome and baseline | Refine the question or publish an impossibility argument |
+| Assemble a bench prototype | Defined interfaces, safe failure behaviour and reproducible dummy inputs | Continue isolated experiments and list the missing conditions |
+| Combine components | Traceable claims, agreed formats, positive and negative tests, quantified coverage and a documented trust boundary | Isolate the failure and return it to its owning subproject |
+| Recommend a use case | Independent reviews, reproducible builds, credible physical and operational evidence, comparison to alternatives, residual risk and recovery guidance | Publish limitations or recommend another approach |
+
+Independent component work can progress while broader questions remain open. A favourable result for one workload does not qualify the others. The safety of any real deployment requires a separate, explicit assessment for the combination being deployed.
+
+## Current boundary
+
+The public tests use synthetic data. Never submit actual pads, secrets or private communications. The existing allocation model studies one direction and the first communication trial will use two parties. These are starting conditions. All research areas above remain in scope. See [current evidence](PROJECT_STATE.md) and [security reporting](SECURITY.md).

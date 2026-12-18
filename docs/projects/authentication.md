@@ -1,0 +1,34 @@
+# A · Authentication, integrity and delivery
+
+What may the recipient trust when a message arrives? Evaluate information-theoretic authentication, including Wegman–Carter families, and the separate receiver state necessary for freshness.
+
+**Boundary.** Own message acceptance, verification limits and the response to loss, replay and desynchronization. The communications team owns byte encoding. Use disposable vectors and clearly identify any computational assumptions.
+
+## A1 · Specify the acceptance rule
+
+The same packet and receiver state must lead to a defined decision, including at budget exhaustion.
+
+| Task | State | Needs | Output | Acceptance check |
+| --- | --- | --- | --- | --- |
+| A1.1 | open | F1.2 | `specs/authentication/acceptance.md` | List all fields that require binding, their purpose and the action on failure. Walk through a valid packet, altered direction, expired context and replay. Specify what can be displayed. |
+| A1.2 | open | A1.1 | `research/authentication/bounds.md` | Choose a published construction for review. State its assumptions, independent secret pools, attempt and message-size bounds, lifetime error and exhaustion policy. Include failures and verification feedback. |
+
+## A2 · Model verification and replay
+
+A synthetic receiver can reject stale traffic without silently losing valid out-of-order messages.
+
+| Task | State | Needs | Output | Acceptance check |
+| --- | --- | --- | --- | --- |
+| A2.1 | open | A1.2, C1.2 | `experiments/authentication/receiver.py` | Use a symbolic verifier. Model reorder, gaps, duplicate packets, invalid tags and an exhausted verification budget. Show the expected display decision for each. |
+| A2.2 | open | A2.1, L2.3 | `experiments/authentication/restart.py` | Inject failure between verification, recording and display. Exhibit a stale acceptance under rollback and test fail-closed recovery without burning arbitrary ranges on unauthenticated input. |
+
+## A3 · Check a reference implementation
+
+A second reader can reproduce the tag calculations and assess the stated bound.
+
+| Task | State | Needs | Output | Acceptance check |
+| --- | --- | --- | --- | --- |
+| A3.1 | open | A2.2, F3.1 | `reference/authentication/vectors.json` | Publish synthetic positive and negative vectors with source, parameters and intermediate values. Include empty and maximum lengths and a changed header. |
+| A3.2 | open | A3.1 | `reference/authentication/tags.py` | Generate and verify tags over the published vectors. Compare to an independent calculation. Fail tests on altered fields, secret-domain crossover and any release before verification. |
+
+[All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)

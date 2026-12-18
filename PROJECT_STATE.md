@@ -1,8 +1,19 @@
 # Project state · 2026-12-18
 
-**Experiment 01 completed in simulation. Experiment 02 is ready. No design has been cleared for operational use.**
+**Research only.** No operational design has been cleared. The [charter](PROJECT_CHARTER.md) covers the full programme. This page records the evidence available so far.
 
-## Result
+## Evidence by subproject
+
+| Work | What exists | What remains untested |
+| --- | --- | --- |
+| F1 · Foundations | [Conditional secrecy, dated context and authentication limits](docs/foundations.md) and [threat model](docs/threat-model.md) | A proof covering an actual transcript, implementation and feedback |
+| B1 · Capacity | [Reproducible estimates](docs/capacity.md) for text, voice, video and files. The two-way example exhausts authentication material first. | Physical entropy throughput, media life, cost and actual traffic |
+| L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Live clones, physical persistence and reliable erasure |
+| I1.1 · Comparisons | [Application hypotheses](docs/applications.md) with alternatives and ways to challenge each | Matched field measurements or recommendations |
+
+The [architecture](docs/architecture.md) is a proposal. There is no functioning messenger, entropy device or key recovery utility. The [roadmap](ROADMAP.md) lists independent entry points for these and other research areas.
+
+## L1 result
 
 With a counter stored in a sender backup, restoring that backup can release the same interval twice. In the comparison model, the sender and all its copies use one ledger that never goes backwards. A crash after a committed reservation wastes capacity. A crash after output can still cause duplicate delivery on retry even when positions differ.
 
@@ -15,7 +26,7 @@ Run `python3 allocation.py` to see the same sequence with both designs. The back
 | Crash after reserving | [3, 6) discarded | [6, 9) discarded |
 | Retry | [6, 9) | [9, 12) |
 
-## Verification
+## L1 verification
 
 Run `python3 -m unittest discover -s tests -v`. The initial seven tests include these checks.
 
@@ -24,10 +35,14 @@ Run `python3 -m unittest discover -s tests -v`. The initial seven tests include 
 - Check exhaustion, invalid inputs, unavailability and retry after interruption.
 - Require the observer to catch reuse after rolling back either the local counter or the independent ledger itself. Both are deliberate negative controls.
 
-## Trusted assumptions
+## L1 trusted assumptions
 
 The lock in `Ledger.reserve` serializes cursor changes in one Python process. The assignment to `cursor` stands in for a successful durable commit before output. Choosing which Python object survives a restore models durability. No disk or secure element is involved. The observer keeps all released intervals across restores and cannot influence the allocator. All snapshots occur between calls and carry no live reservation.
 
-## Next Codex task
+## Next decisions
 
-Read [experiment 02](docs/02-live-snapshot.md) and implement its bounded model in separate files. Preserve the experiment 01 controls. Run the full test suite, give minimal failing traces, explain all new assumptions and update this file. Keep all inputs synthetic.
+- **L2.1** is the priority continuation of [experiment 02](docs/02-live-snapshot.md). Find a minimal counterexample with a copied pending reservation. The separate emission design and exhaustive comparison follow in L2.2 and L2.3.
+- **A1.1 and C1.1** can proceed independently. Review their acceptance rule and envelope together before committing to bytes.
+- **B2.1, E1.1 and D1.1** identify the traffic, entropy and trust assumptions that drive feasibility. Recovery, infrastructure, human factors, threat research and replication also have independent starting tasks.
+
+Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.
