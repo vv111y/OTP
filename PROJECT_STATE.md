@@ -15,7 +15,7 @@
 | A1 and C1 · Text frames | [Byte layout and 56-byte example](specs/communications/envelope.md) with [acceptance rules](specs/authentication/acceptance.md) and [codec tests](tests/test_codec.py) | Implementation of authentication and durable receiver behaviour |
 | E1.1 · Entropy sources | [Oscillator and photon models](research/entropy/sources.md) with a predictable stream that passes two health checks | Conditional entropy, device behaviour and throughput |
 | D1.1 · Device boundary | [Provisioning, message paths and failure responses](hardware/design/data-flow.md) | Physical isolation, debugging controls, update and power-loss behaviour |
-| H1.1 · Endpoint exposure | [Nine synthetic host-surface tests](research/endpoints/exposure.md) with positive controls and blind spots | Controlled desktop and mobile observations, malicious-host concealment and usability |
+| H1 · Endpoint exposure and decisions | [Nine exposure tests](research/endpoints/exposure.md) and [six operator decisions](research/endpoints/decisions.md) covering cancellation, retries and stale alerts | Desktop and mobile observations, malicious-host concealment and usability |
 | V1.1 · Reproduction | [Allocation and capacity transcripts](verification/reproduction.md) at 75d8cd6 match both baselines. The independent calculation confirms the authentication limit of 15,625 days in the voice example. | Hardware and traffic assumptions, other environments |
 | R1.1 · Archive recovery | [Custody matrix and corrupted-share example](research/recovery/failure-matrix.md) | Share validation, real backup dependencies and reconstruction environment |
 | I1.1 · Comparisons | [Application hypotheses](docs/applications.md) with alternatives and ways to challenge each | Matched field measurements or recommendations |
@@ -64,6 +64,6 @@ Run `python3 -m experiments.lifecycle.search`. Through six events, the split des
 ## Next decisions
 
 - The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. The [A1.2 analysis](research/authentication/bounds.md) budgets 4,165 secret bytes per fresh slot in one conservative design. **A2.1** can now test symbolic verdicts and exhaustion. The placeholder tag carries no authentication guarantee.
-- **H1.2** can now define what a person sees on failure. **D1.2** can compare device architectures against the mapped host surfaces. **I2.1** and **I2.2** can apply the protocol comparison to storage and network workloads. **F2.2** can replay a correction without rewriting the original evidence judgment.
+- **D1.2** can compare device architectures against the mapped host surfaces. **I2.1** can assess storage now. **I2.2** also needs the media workloads from **B2.2**. **F2.2** can replay a correction without rewriting the original evidence judgment.
 
 Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.
