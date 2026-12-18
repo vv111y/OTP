@@ -7,6 +7,7 @@
 | Work | What exists | What remains untested |
 | --- | --- | --- |
 | F1 · Foundations | [Conditional secrecy, dated context and authentication limits](docs/foundations.md) and [threat model](docs/threat-model.md) | A proof covering an actual transcript, implementation and feedback |
+| F2.1 · Changing evidence | [Three December reports](research/evidence/cryptography.md) classified by source, property, uncertainty and reassessment trigger | Independent access to the undisclosed findings and review of the public theory claim |
 | B1 · Capacity | [Reproducible estimates](docs/capacity.md) for text, voice, video and files. The two-way example exhausts authentication material first. | Physical entropy throughput, media life, cost and actual traffic |
 | B2.1 · Text demand | [Personal, team and emergency profiles](workloads/messages.json) with [pairwise accounting checks](tests/test_workloads.py) | Actual delivery and provisioning costs, loss and retries |
 | L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Physical persistence and reliable erasure |
@@ -62,6 +63,6 @@ Run `python3 -m experiments.lifecycle.search`. Through six events, the split des
 ## Next decisions
 
 - The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. The [A1.2 analysis](research/authentication/bounds.md) budgets 4,165 secret bytes per fresh slot in one conservative design. **A2.1** can now test symbolic verdicts and exhaustion. The placeholder tag carries no authentication guarantee.
-- **H1.2** can now define what a person sees on failure. **D1.2** can compare device architectures against the mapped host surfaces. **I1.2** and **F2.1** will check infrastructure alternatives and the evidence behind the dated threat reports.
+- **H1.2** can now define what a person sees on failure. **D1.2** can compare device architectures against the mapped host surfaces. **I1.2** will check infrastructure alternatives. **F2.2** can replay a correction without rewriting the original evidence judgment.
 
 Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.

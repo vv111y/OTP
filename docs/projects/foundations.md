@@ -19,7 +19,7 @@ A maintainer can revise an assessment when a result is confirmed, disputed or su
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| F2.1 | open | F1.2 | `research/evidence/cryptography.md` | Classify the three dated reports in the primer by evidence, affected property, uncertainty and a concrete trigger for reassessment. Link primary sources where available. |
+| F2.1 | done | F1.2 | [December 2026 evidence register](../../research/evidence/cryptography.md) | Classify the three dated reports in the primer by evidence, affected property, uncertainty and a concrete trigger for reassessment. Link primary sources where available. |
 | F2.2 | open | F2.1 | `research/evidence/revisions.md` | Replay one hypothetical correction. Preserve the previous judgment and identify which baseline comparison or decision must be revisited. |
 
 ## F3 · Evaluate whole transcripts
