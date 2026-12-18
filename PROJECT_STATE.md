@@ -12,6 +12,7 @@
 | L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Physical persistence and reliable erasure |
 | L2 · Live copies | [Four-step counterexample](experiments/lifecycle/live.py) and [emission comparison](experiments/lifecycle/emission.py) with [bounded search](research/lifecycle/live-results.md) | Recovery after refusal, hardware behaviour and longer schedules |
 | A1 and C1 · Text frames | [Byte layout and 56-byte example](specs/communications/envelope.md) with [acceptance rules](specs/authentication/acceptance.md) and [codec tests](tests/test_codec.py) | Implementation of authentication and durable receiver behaviour |
+| D1.1 · Device boundary | [Provisioning, message paths and failure responses](hardware/design/data-flow.md) | Physical isolation, debugging controls, update and power-loss behaviour |
 | V1.1 · Reproduction | [Allocation and capacity transcripts](verification/reproduction.md) at 75d8cd6 match both baselines. The independent calculation confirms the authentication limit of 15,625 days in the voice example. | Hardware and traffic assumptions, other environments |
 | I1.1 · Comparisons | [Application hypotheses](docs/applications.md) with alternatives and ways to challenge each | Matched field measurements or recommendations |
 
@@ -58,6 +59,6 @@ Run `python3 -m experiments.lifecycle.search`. Through six events, the split des
 ## Next decisions
 
 - The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. The [A1.2 analysis](research/authentication/bounds.md) budgets 4,165 secret bytes per fresh slot in one conservative design. **A2.1** can now test symbolic verdicts and exhaustion. The placeholder tag carries no authentication guarantee.
-- **E1.1 and D1.1** identify the entropy and trust assumptions needed to evaluate the text profiles. Recovery, infrastructure, human factors and threat research also have independent starting tasks.
+- **E1.1** addresses the entropy assumptions for provisioning. **H1.1** must identify host exposure paths before comparing device architectures. Recovery, infrastructure and threat research also have independent starting tasks.
 
 Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.
