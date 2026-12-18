@@ -1,0 +1,77 @@
+{
+  "task": "B2.1",
+  "synthetic": true,
+  "rules": {
+    "cycle": "Provision once at time zero. Run idle days with zero traffic, then repeat the active day until the next distribution. Each day lasts 86400 seconds. No interim refill.",
+    "schedule": "Each listed sender generates both routine and burst traffic each active day. For each block, emit message i at start_seconds + i * spacing_seconds from day start, with i from zero through count_per_sender minus one.",
+    "text": "Number authored messages from zero per scenario in time order, breaking ties by sender list order. Use the decimal number padded on the right with ASCII dots to payload_bytes of strict UTF-8.",
+    "fanout": "Send one copy to every other participant. Give each communicating pair its own C1.1 context, with the earlier participant in the list as A. Use separate pools for each ordered pair. Count authored bytes once and delivered payload demand once per recipient.",
+    "accounting": "Each fresh copy consumes payload_bytes of data and one authentication slot. Add 37 header and 16 tag bytes only to frame size. Secret bytes per slot are unspecified. Baselines exclude cover, padding, retries, loss and discarded reservations.",
+    "limits": "Reject a trial if any maximum is exceeded over a cycle. Pool limits apply separately to each used direction. Reject any reuse for a fresh copy.",
+    "timing": "Count a miss for each recipient without a first valid display by generation time plus deadline_seconds, inclusive. A later display is stale. Use the simulator clock for scoring only. C1.1 carries no timestamp.",
+    "scope": "Traffic and thresholds are trial inputs. No measured demand, delivery guarantee or authentication strength is implied."
+  },
+  "scenarios": [
+    {
+      "id": "personal",
+      "participants": ["contact_a", "contact_b"],
+      "senders": ["contact_a", "contact_b"],
+      "distribution": {
+        "opportunity": "The two contacts meet in person every 30 days. Skip the first refill to test one missed meeting.",
+        "idle_days": 0,
+        "active_days": 60,
+        "next_refill_day": 60
+      },
+      "routine": {"start_seconds": 28800, "spacing_seconds": 3600, "count_per_sender": 10, "payload_bytes": 160},
+      "burst": {"start_seconds": 64800, "spacing_seconds": 20, "count_per_sender": 2, "payload_bytes": 240},
+      "active_day": {"authored_messages": 24, "authored_payload_bytes": 4160, "frames": 24, "pairwise_payload_bytes": 4160, "frame_bytes": 5432},
+      "deadline_seconds": 3600,
+      "rejection_limits": {
+        "max_data_bytes_per_direction": 128000,
+        "max_auth_slots_per_direction": 768,
+        "max_deadline_misses": 0
+      }
+    },
+    {
+      "id": "small_rd_team",
+      "participants": ["researcher_a", "researcher_b", "researcher_c", "researcher_d"],
+      "senders": ["researcher_a", "researcher_b", "researcher_c", "researcher_d"],
+      "distribution": {
+        "opportunity": "All four researchers meet in person every 14 days to provision six pairs. Membership stays fixed for the cycle.",
+        "idle_days": 0,
+        "active_days": 14,
+        "next_refill_day": 14
+      },
+      "routine": {"start_seconds": 32400, "spacing_seconds": 21600, "count_per_sender": 2, "payload_bytes": 1024},
+      "burst": {"start_seconds": 43200, "spacing_seconds": 30, "count_per_sender": 3, "payload_bytes": 512},
+      "active_day": {"authored_messages": 20, "authored_payload_bytes": 14336, "frames": 60, "pairwise_payload_bytes": 43008, "frame_bytes": 46188},
+      "deadline_seconds": 900,
+      "rejection_limits": {
+        "max_data_bytes_per_direction": 65536,
+        "max_auth_slots_per_direction": 80,
+        "max_deadline_misses": 0
+      }
+    },
+    {
+      "id": "emergency",
+      "participants": ["dispatch", "station_a", "station_b", "station_c"],
+      "senders": ["dispatch"],
+      "distribution": {
+        "opportunity": "Dispatch provisions each station in person at an annual drill. After 364 quiet days, send a burst of alerts and one follow-up before the next drill.",
+        "idle_days": 364,
+        "active_days": 1,
+        "next_refill_day": 365
+      },
+      "routine": {"start_seconds": 3600, "spacing_seconds": 0, "count_per_sender": 1, "payload_bytes": 240},
+      "burst": {"start_seconds": 0, "spacing_seconds": 15, "count_per_sender": 3, "payload_bytes": 120},
+      "active_day": {"authored_messages": 4, "authored_payload_bytes": 600, "frames": 12, "pairwise_payload_bytes": 1800, "frame_bytes": 2436},
+      "deadline_seconds": 90,
+      "rejection_limits": {
+        "max_data_bytes_per_direction": 1024,
+        "max_auth_slots_per_direction": 8,
+        "max_deadline_misses": 0,
+        "max_stale_displays": 0
+      }
+    }
+  ]
+}
