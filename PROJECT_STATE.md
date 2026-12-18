@@ -11,7 +11,7 @@
 | B2.1 · Text demand | [Personal, team and emergency profiles](workloads/messages.json) with [pairwise accounting checks](tests/test_workloads.py) | Actual delivery and provisioning costs, loss and retries |
 | L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Physical persistence and reliable erasure |
 | L2.1–2 · Live copies | [Four-step counterexample](experiments/lifecycle/live.py) and [emission comparison](experiments/lifecycle/emission.py) | Bounded comparison and hardware behaviour |
-| A1.1 and C1 · Text frames | [Byte layout and 56-byte example](specs/communications/envelope.md) with [acceptance rules](specs/authentication/acceptance.md) and [codec tests](tests/test_codec.py) | Authentication bound and durable receiver behaviour |
+| A1 and C1 · Text frames | [Byte layout and 56-byte example](specs/communications/envelope.md) with [acceptance rules](specs/authentication/acceptance.md) and [codec tests](tests/test_codec.py) | Implementation of authentication and durable receiver behaviour |
 | V1.1 · Reproduction | [Allocation and capacity transcripts](verification/reproduction.md) at 75d8cd6 match both baselines. The independent calculation confirms the authentication limit of 15,625 days in the voice example. | Hardware and traffic assumptions, other environments |
 | I1.1 · Comparisons | [Application hypotheses](docs/applications.md) with alternatives and ways to challenge each | Matched field measurements or recommendations |
 
@@ -56,7 +56,7 @@ The [failure controls](tests/test_emission.py) distinguish loss before visible o
 ## Next decisions
 
 - **L2.3** will measure reuse, progress and wasted capacity across bounded schedules in [experiment 02](docs/02-live-snapshot.md).
-- The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. **A1.2** must independently justify the forgery budget, including repeated attempts against one slot. The placeholder tag carries no authentication guarantee.
+- The [codec](experiments/communications/codec.py) checks structure and returns the original tag input. The [A1.2 analysis](research/authentication/bounds.md) budgets 4,165 secret bytes per fresh slot in one conservative design. **A2.1** can now test symbolic verdicts and exhaustion. The placeholder tag carries no authentication guarantee.
 - **E1.1 and D1.1** identify the entropy and trust assumptions needed to evaluate the text profiles. Recovery, infrastructure, human factors and threat research also have independent starting tasks.
 
 Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.
