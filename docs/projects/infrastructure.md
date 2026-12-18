@@ -11,7 +11,7 @@ Record which security property each candidate is intended to protect.
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | I1.1 | done | F1.2 | [Application hypotheses](../applications.md) | List personal, team, emergency, storage, network and endpoint cases, alternatives and evidence that could change the judgment. |
-| I1.2 | open | I1.1 | `research/infrastructure/properties.md` | Compare verified Signal messaging, hybrid SSH and WireGuard with and without a separate per-peer secret. Distinguish key establishment, identity binding, forward secrecy, recovery after compromise and metadata. Link versioned evidence where available. |
+| I1.2 | done | I1.1 | [Protocol property comparison](../../research/infrastructure/properties.md) | Compare verified Signal messaging, hybrid SSH and WireGuard with and without a separate per-peer secret. Distinguish key establishment, identity binding, forward secrecy, recovery after compromise and metadata. Link versioned evidence where available. |
 
 ## I2 · Quantify deployment tradeoffs
 
