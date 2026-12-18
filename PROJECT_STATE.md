@@ -8,7 +8,8 @@
 | --- | --- | --- |
 | F1 · Foundations | [Conditional secrecy, dated context and authentication limits](docs/foundations.md) and [threat model](docs/threat-model.md) | A proof covering an actual transcript, implementation and feedback |
 | B1 · Capacity | [Reproducible estimates](docs/capacity.md) for text, voice, video and files. The two-way example exhausts authentication material first. | Physical entropy throughput, media life, cost and actual traffic |
-| L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Live clones, physical persistence and reliable erasure |
+| L1 · Allocation | [Between-call recovery experiment](docs/01-allocation.md) with positive and negative controls | Physical persistence and reliable erasure |
+| L2.1 · Live copies | [Four-step counterexample](experiments/lifecycle/live.py) and [saved-output control](tests/test_live.py) | Independent emission, bounded comparison and hardware behaviour |
 | I1.1 · Comparisons | [Application hypotheses](docs/applications.md) with alternatives and ways to challenge each | Matched field measurements or recommendations |
 
 The [architecture](docs/architecture.md) is a proposal. There is no functioning messenger, entropy device or key recovery utility. The [roadmap](ROADMAP.md) lists independent entry points for these and other research areas.
@@ -39,9 +40,15 @@ Run `python3 -m unittest discover -s tests -v`. The initial seven tests include 
 
 The lock in `Ledger.reserve` serializes cursor changes in one Python process. The assignment to `cursor` stands in for a successful durable commit before output. Choosing which Python object survives a restore models durability. No disk or secure element is involved. The observer keeps all released intervals across restores and cannot influence the allocator. All snapshots occur between calls and carry no live reservation.
 
+## L2.1 result
+
+Run `python3 -m experiments.lifecycle.live`. Sender A reserves `[0,3)`, copies its pending state to B, then A and B each use that range for a different operation. The external observer detects both uses while the shared cursor stays at 3. In this model four steps are necessary from empty slots. Only reservation creates a permission, only copying duplicates it and each fresh output consumes one copy.
+
+The slot holds an interval before the operation is chosen. A snapshot after an output can instead copy an immutable saved packet. Sending that packet unchanged is a retransmission. The observer checks this distinction against its own output history. A restart clears local slots and leaves the ledger and observer intact. The model does not infer these events from network bytes.
+
 ## Next decisions
 
-- **L2.1** is the priority continuation of [experiment 02](docs/02-live-snapshot.md). Find a minimal counterexample with a copied pending reservation. The separate emission design and exhaustive comparison follow in L2.2 and L2.3.
+- **L2.2** will compare independent emission against a split check and action in [experiment 02](docs/02-live-snapshot.md). Keep the counterexample and retransmission controls for L2.3.
 - **A1.1 and C1.1** can proceed independently. Review their acceptance rule and envelope together before committing to bytes.
 - **B2.1, E1.1 and D1.1** identify the traffic, entropy and trust assumptions that drive feasibility. Recovery, infrastructure, human factors, threat research and replication also have independent starting tasks.
 
