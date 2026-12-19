@@ -28,7 +28,7 @@ A second reader can reproduce the tag calculations and assess the stated bound.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| A3.1 | open | A2.2, F3.1 | `reference/authentication/vectors.json` | Publish synthetic positive and negative vectors using A1.2 parameters and bit order, with independently checkable intermediate values. Include one-byte and 4096-byte valid ciphertexts, empty-input structural refusal and a changed header; do not change v1 limits. |
+| A3.1 | done | A2.2, F3.1 | [Frozen vectors](../../reference/authentication/vectors.json) and [evidence](../../research/authentication/vectors.md) | Publish synthetic positive and negative vectors using A1.2 parameters and bit order, with independently checkable intermediate values. Include one-byte and 4096-byte valid ciphertexts, empty-input structural refusal and a changed header; do not change v1 limits. |
 | A3.2 | open | A3.1 | `reference/authentication/tags.py` | Generate and verify tags over A3.1 vectors with an independent calculation. Reject altered authenticated fields and test independent directional, context and purpose domains. Use a receiver integration witness for pre-verification release, not a tag-only test. No operational security claim. |
 
 [All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)
