@@ -19,7 +19,7 @@ A negative control shows that the marker test can actually notice exposure.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| H2.1 | open | H1.2, C2.2 | `experiments/endpoints/markers.py` | Detect a deliberately logged dummy marker. Check clean relay traces and record which physical or OS surfaces remain unobserved. |
+| H2.1 | done | H1.2, C2.2 | [Marker trial](../../experiments/endpoints/markers.py) and [observations](../../research/endpoints/markers.md) | Detect a deliberately logged dummy marker. Check clean relay traces and record which physical or OS surfaces remain unobserved. |
 | H2.2 | open | H2.1, D2.2 | `research/endpoints/bench.md` | Exercise the chosen desktop or phone in a controlled lab. Record exact versions, consent, capture settings and observations with protections enabled and disabled. |
 
 ## H3 · Test operation under stress

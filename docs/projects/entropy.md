@@ -12,7 +12,7 @@ A reviewer can trace each proposed output bit back to a physical assumption.
 | --- | --- | --- | --- | --- |
 | E1.1 | done | F1.2 | [Source comparison](../../research/entropy/sources.md) | Compare two candidate physical processes. For each list observer knowledge, common-mode failure, restart behaviour, environmental sensitivity and a reason to reject it. |
 | E1.2 | done | E1.1 | [Illustrative entropy budget](../../research/entropy/budget.md) | Calculate a conservative conditional min-entropy budget for an illustrative block, conditioning loss and distance from uniform. State the extractor and seed assumptions. |
-| E1.3 | open | E1.2 | `reference/entropy/extractor.py` | Implement a bounded seeded universal-hash reference for synthetic bit blocks, with explicit dimensions, bit order and seed length, independent known-answer calculation and exhaustive small-domain collision control. Show predictable output with a dependent/degenerate seed and reject malformed inputs; state conditional min-entropy assumptions, no production entropy or pad generation. |
+| E1.3 | done | E1.2 | [Synthetic extractor](../../reference/entropy/extractor.py) and [checks](../../research/entropy/extractor.md) | Implement a bounded seeded universal-hash reference for synthetic bit blocks, with explicit dimensions, bit order and seed length, independent known-answer calculation and exhaustive small-domain collision control. Show predictable output with a dependent/degenerate seed and reject malformed inputs; state conditional min-entropy assumptions, no production entropy or pad generation. |
 
 ## E2 · Measure and fail safely
 
