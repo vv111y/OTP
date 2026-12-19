@@ -236,25 +236,29 @@ class ProfiledEndpoint:
         No UI, automatic response, action or deferred authorization is performed.
         """
         decision = self._core.receive(record, fault=fault)
-        if decision.reason != 'accepted':
-            return MessageDecision(decision.reason, decision.remaining)
-        # The trusted binding was captured from this same one-context core at
-        # provisioning, never selected from the unverified packet or plaintext.
-        store = self._core._receiver.store
-        if store.inbound != self._inbound or self.profile not in _PROFILES:
-            return MessageDecision('profile refused', decision.remaining)
-        peer, text = decision.display
-        if self.profile == 'text/1':
-            return MessageDecision('accepted', decision.remaining, Presentation(peer, text))
-        try:
-            fields = decode_message(text.encode('utf-8'))
-        except ProfileError:
-            return MessageDecision('profile refused', decision.remaining)
-        presentation = _interpret(peer, fields, trusted_interval)
-        metadata = presentation.metadata
-        eligible = (permit_action is True and metadata.validity == 'within-validity' and
-                    not metadata.inconsistent_time and store.trusted and not store.expired)
-        return MessageDecision('accepted', decision.remaining, presentation, eligible)
+        return _after_core(decision, self._core._receiver.store, self._inbound, self.profile,
+                           trusted_interval, permit_action, decode_message)
+
+
+def _after_core(decision, store, bound_inbound, profile, trusted_interval, permit_action, decoder):
+    if decision.reason != 'accepted':
+        return MessageDecision(decision.reason, decision.remaining)
+    # The trusted binding was captured from this same one-context core at
+    # provisioning, never selected from the unverified packet or plaintext.
+    if store.inbound != bound_inbound or profile not in _PROFILES:
+        return MessageDecision('profile refused', decision.remaining)
+    peer, text = decision.display
+    if profile == 'text/1':
+        return MessageDecision('accepted', decision.remaining, Presentation(peer, text))
+    try:
+        fields = decoder(text.encode('utf-8'))
+    except ProfileError:
+        return MessageDecision('profile refused', decision.remaining)
+    presentation = _interpret(peer, fields, trusted_interval)
+    metadata = presentation.metadata
+    eligible = (permit_action is True and metadata.validity == 'within-validity' and
+                not metadata.inconsistent_time and store.trusted and not store.expired)
+    return MessageDecision('accepted', decision.remaining, presentation, eligible)
 
 
 @dataclass(frozen=True)
@@ -282,6 +286,17 @@ def provision(contexts: tuple[Context, ...], material: bytes) -> tuple[ProfiledC
     provisionings and persisted binding history are trusted assumptions, not
     enforced by this disposable experiment.
     """
+    result = []
+    for context, chunk in _context_material(contexts, material):
+        core = SyntheticPair(context.context_id, chunk, data_bytes=context.data_bytes,
+                             slots=context.slots, attempts=context.attempts)
+        a = ProfiledEndpoint._from_core(core.a, context.profile)
+        b = ProfiledEndpoint._from_core(core.b, context.profile)
+        result.append(ProfiledContext(context.context_id, context.profile, a, b, core.wire))
+    return tuple(result)
+
+
+def _context_material(contexts, material):
     if type(contexts) is not tuple or not contexts or type(material) is not bytes:
         raise ValueError('expected contexts and immutable dummy material')
     offset, seen, result = 0, set(), []
@@ -298,11 +313,7 @@ def provision(contexts: tuple[Context, ...], material: bytes) -> tuple[ProfiledC
         end = offset + size
         if end > len(material):
             raise ValueError('insufficient material')
-        core = SyntheticPair(context.context_id, material[offset:end], data_bytes=context.data_bytes,
-                             slots=context.slots, attempts=context.attempts)
-        a = ProfiledEndpoint._from_core(core.a, context.profile)
-        b = ProfiledEndpoint._from_core(core.b, context.profile)
-        result.append(ProfiledContext(context.context_id, context.profile, a, b, core.wire))
+        result.append((context, material[offset:end]))
         seen.add(context.context_id)
         offset = end
     if offset != len(material):

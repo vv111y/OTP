@@ -30,7 +30,7 @@ Two operators can reject mismatched dummy batches and retire a lost batch.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| E3.1 | open | E2.1, L2.3 | `research/provisioning/ceremony.md` | Specify offline pairing, identity checks, separate pools per direction and purpose, custody, interruption, quarantine and reissue. Explain what a hidden extra copy defeats. |
+| E3.1 | done | E2.1, L2.3 | [Offline ceremony](../../research/provisioning/ceremony.md) | Specify offline pairing, identity checks, separate pools per direction and purpose, custody, interruption, quarantine and reissue. Explain what a hidden extra copy defeats. |
 | E3.2 | open | E3.1, E2.2, D2.1 | `experiments/provisioning/drill.md` | Rehearse normal, swapped, interrupted and lost-device handoffs with disposable material. Report operator errors, time and whether an old batch can return. |
 | E3.3 | open | E3.1 | `experiments/provisioning/manifest.py` | Implement reusable dummy batch/partition manifest and handoff state validation against the E3.1 ceremony. Positive paired match and negative swapped direction/purpose, conflicting identity, duplicate/reused batch, interrupted and lost handoff; refuse reactivation and state which hidden copies defeat it. No actual key transfer, operator measurement or physical E3.2 credit. |
 

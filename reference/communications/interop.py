@@ -100,11 +100,11 @@ def _json(value):
     return json.dumps(value, ensure_ascii=True).encode('ascii')
 
 
-def _worker(commands, results, context_id, direction, pools):
+def _worker(commands, results, context_id, direction, pools, peer_factory):
     # Trusted test-control pipes. The forwarded record is a raw byte string;
     # it is never deserialized as a Python object or fed to a release oracle.
     with commands, results:
-        peer = _LocalPeer(context_id, direction, pools)
+        peer = peer_factory(context_id, direction, pools)
         while True:
             try:
                 request = commands.recv_bytes()
@@ -132,15 +132,19 @@ def _worker(commands, results, context_id, direction, pools):
                 return
 
 
+def _snapshot(state):
+    return Snapshot(state['remaining'], tuple((seq, tuple(span)) for seq, span in state['spent']))
+
+
 class ProcessPeer:
     """Trusted, sequential test driver; not a concurrent or network API."""
 
-    def __init__(self, context_id, direction, pools):
+    def __init__(self, context_id, direction, pools, *, _peer_factory=_LocalPeer):
         ctx = get_context('spawn')
         command_read, self._commands = ctx.Pipe(duplex=False)
         self._results, result_write = ctx.Pipe(duplex=False)
         self._process = ctx.Process(target=_worker, args=(command_read, result_write, context_id,
-                                                          direction, pools))
+                                                          direction, pools, _peer_factory))
         try:
             self._process.start()
         except BaseException:
@@ -189,9 +193,7 @@ class ProcessPeer:
 
     def state(self):
         status = json.loads(self._request(b'i'))
-        return (status['pid'], Usage(**status['usage']),
-                Snapshot(status['receive']['remaining'],
-                         tuple((seq, tuple(interval)) for seq, interval in status['receive']['spent'])))
+        return status['pid'], Usage(**status['usage']), _snapshot(status['receive'])
 
     def close(self):
         if not self._commands.closed:
