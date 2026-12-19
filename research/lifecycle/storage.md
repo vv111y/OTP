@@ -71,4 +71,4 @@ python3 -m unittest discover -s tests -p test_manifest.py -v
 
 The six-step search reports 0 fresh reuses with independent release and 176 with split check and action across 6,134 paths per mode. The receiver's deliberately trusted stale snapshot permits two displays. Its uncertain-write cases halt for both stored and lost outcomes. The manifest checks exercise metadata and handoff decisions only. None implements this storage authority.
 
-[L3.4](../../docs/projects/lifecycle.md) still needs to exercise the table in software. L3.2 requires actual power interruption and release observations. L3.3 must investigate residual copies on the chosen medium. Logical retirement denies future authorized use. It cannot prove sanitization or recall a hidden copy.
+The [L3.4 fault model](storage-faults.md) exercises this table in software. L3.2 requires actual power interruption and release observations. L3.3 must investigate residual copies on the chosen medium. Logical retirement denies future authorized use. It cannot prove sanitization or recall a hidden copy.
