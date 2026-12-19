@@ -20,7 +20,7 @@ Evaluate an existing reviewed implementation with documented assumptions.
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | R2.1 | done | R1.2 | [Candidate decision](../../research/recovery/selection.md) | Assess existing Shamir implementations for review history, portability, randomness, share authentication and offline reconstruction. Record a rejection if none qualify. |
-| R2.2 | open | R2.1 | `experiments/recovery/threshold.md` | With a vetted candidate and dummy secret, test every pair, single shares, duplicates, mixed sets and corruption. Identify whether detection is provided separately and how reconstruction is checked. |
+| R2.2 | done | R2.1 | [Offline trial](../../experiments/recovery/threshold.md) and [witness](../../experiments/recovery/threshold.mjs) | With a vetted candidate and dummy secret, test every pair, single shares, duplicates, mixed sets and corruption. Identify whether detection is provided separately and how reconstruction is checked. |
 
 ## R3 · Run a recovery drill
 
