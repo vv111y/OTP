@@ -11,7 +11,7 @@ A reviewer can trace each proposed output bit back to a physical assumption.
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | E1.1 | done | F1.2 | [Source comparison](../../research/entropy/sources.md) | Compare two candidate physical processes. For each list observer knowledge, common-mode failure, restart behaviour, environmental sensitivity and a reason to reject it. |
-| E1.2 | open | E1.1 | `research/entropy/budget.md` | Calculate a conservative conditional min-entropy budget for an illustrative block, conditioning loss and distance from uniform. State the extractor and seed assumptions. |
+| E1.2 | done | E1.1 | [Illustrative entropy budget](../../research/entropy/budget.md) | Calculate a conservative conditional min-entropy budget for an illustrative block, conditioning loss and distance from uniform. State the extractor and seed assumptions. |
 
 ## E2 · Measure and fail safely
 
