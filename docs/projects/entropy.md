@@ -19,7 +19,7 @@ Characterize throughput and shutdown conditions, including intermittent failures
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| E2.1 | open | E1.2 | `experiments/entropy/health.py` | Use deterministic traces to exercise startup, continuous checks, a stuck source, bias and restart. Report false alarms and an undetected fault. |
+| E2.1 | done | E1.2 | [Health monitor](../../experiments/entropy/health.py) and [evidence](../../research/entropy/health.md) | Use deterministic traces to exercise startup, continuous checks, a stuck source, bias and restart. Report false alarms and an undetected fault. |
 | E2.2 | open | E2.1, D1.2 | `research/entropy/bench.md` | Record a disposable bench run with temperature, sampling rate, restart results, estimated usable rate and uncertainty. Publish aggregate evidence only. |
 
 ## E3 · Provision and replenish
