@@ -3,9 +3,12 @@
     "A3.2",
     "B2.1",
     "B2.2",
+    "C1.2",
     "C2.2",
     "C2.3",
     "C4.2",
+    "C4.5",
+    "D1.2",
     "E1.2",
     "E2.1",
     "F2.2",
@@ -37,12 +40,13 @@
       ]
     },
     {
-      "goal": "Exercise binary files, response matching, dummy handoff and site-tunnel accounting",
+      "goal": "Exercise binary files, response matching, dummy handoff and site-tunnel accounting; preregister usability measures",
       "tasks": [
         "C3.1",
         "C4.8",
         "E3.3",
-        "I2.4"
+        "I2.4",
+        "H3.1"
       ]
     },
     {
@@ -96,5 +100,139 @@
     "H2.1",
     "F3.2",
     "B3.3"
+  ],
+  "completion_epochs": [
+    {
+      "goal": "Complete conditional economic break-even analysis",
+      "tasks": [
+        "B3.4"
+      ]
+    },
+    {
+      "goal": "Publish independent research-only manifest after offline work is resolved",
+      "tasks": [
+        "V3.3"
+      ]
+    },
+    {
+      "goal": "Measure actual disposable allocator and entropy fixture",
+      "tasks": [
+        "D2.1",
+        "E2.2"
+      ]
+    },
+    {
+      "goal": "Measure dedicated I/O, pairing and power cuts; apply the measured replenishment model",
+      "tasks": [
+        "D2.2",
+        "E3.2",
+        "L3.2",
+        "B3.1"
+      ]
+    },
+    {
+      "goal": "Measure real endpoint leakage and evaluate selected storage medium and field-cost inputs",
+      "tasks": [
+        "H2.2",
+        "L3.3",
+        "B3.2"
+      ]
+    },
+    {
+      "goal": "Design selected reference board, rehearse with operators, and replay integrated failures",
+      "tasks": [
+        "D3.1",
+        "H3.2",
+        "V2.2"
+      ]
+    },
+    {
+      "goal": "Build firmware for accepted reference board",
+      "tasks": [
+        "D3.2"
+      ]
+    },
+    {
+      "goal": "Bring up assembled documented revision",
+      "tasks": [
+        "D3.3"
+      ]
+    },
+    {
+      "goal": "Independently rebuild and review second setup",
+      "tasks": [
+        "D3.4"
+      ]
+    },
+    {
+      "goal": "Obtain independent specialist reviews",
+      "tasks": [
+        "V3.1"
+      ]
+    },
+    {
+      "goal": "Publish integrated per-use-case decisions",
+      "tasks": [
+        "V3.2"
+      ]
+    }
+  ],
+  "resource_gates": {
+    "D2.1": "Accessible disposable board with protected-state/commit instrumentation and independent emitted-byte observer, capable of exercising safe refusal and measuring retained monotonic state.",
+    "E2.2": "Actual characterized physical source and disposable measurement setup with sampling, temperature and restart controls; host RNG or synthetic traces are insufficient.",
+    "D2.2": "Selected tested board with dedicated local input/display and constrained relay, available for dummy-byte and reset experiments.",
+    "E3.2": "Paired disposable tested devices/material and consenting operators for observed handoff errors, timing and lost-device rehearsal.",
+    "L3.2": "Safe instrumented physical power-cut fixture with selected storage, independent release observer, fault injection at persistence boundaries.",
+    "H2.2": "Controlled consented desktop/phone laboratory endpoint with tested device/relay and capture settings; accessible positive and negative controls.",
+    "H3.2": "Consenting human operators and measured setup; approved H3.1 procedure (including versioned setup-specific amendment if needed).",
+    "V2.2": "Named measured integrated build and replay access for actual lost-response, stale-snapshot, interrupted-handoff and hostile-relay checks; software witnesses alone do not qualify.",
+    "D3.2": "Toolchain for the selected accepted board and exact clean build inputs; generic installed compiler alone is insufficient.",
+    "D3.3": "Assembled physical board at documented revision plus disposable material and working dedicated input/display/relay.",
+    "D3.4": "Independent second physical setup and reviewer able to rebuild and inspect boot/update and debug state.",
+    "V3.1": "Access to appropriately independent mathematical, code, physical and usability specialists with named revisions and review scope; agent self-check or simulation cannot substitute for physical/usability reviewers."
+  },
+  "completed_before": [
+    "A1.1",
+    "A1.2",
+    "A2.1",
+    "A2.2",
+    "A3.1",
+    "A3.2",
+    "B1.1",
+    "B1.2",
+    "B2.1",
+    "B2.2",
+    "C1.1",
+    "C1.2",
+    "C2.1",
+    "C2.2",
+    "C2.3",
+    "C4.1",
+    "C4.2",
+    "C4.5",
+    "D1.1",
+    "D1.2",
+    "E1.1",
+    "E1.2",
+    "E2.1",
+    "F1.1",
+    "F1.2",
+    "F2.1",
+    "F2.2",
+    "F3.1",
+    "H1.1",
+    "H1.2",
+    "I1.1",
+    "I1.2",
+    "I2.1",
+    "L1.1",
+    "L1.2",
+    "L2.1",
+    "L2.2",
+    "L2.3",
+    "R1.1",
+    "R1.2",
+    "V1.1",
+    "V1.2"
   ]
 }
