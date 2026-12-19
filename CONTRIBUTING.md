@@ -20,7 +20,7 @@ Python 3.11 or later is sufficient. No credentials, network access or hardware a
 
 ## Coordination and review
 
-For managed parallel sprints, maintainers may approve a finite [epoch plan](docs/sprints/sprint-2.md), with priorities, fallback work and release gates. It does not restrict unsolicited public contributions; coordinate them in issues.
+For managed parallel sprints, maintainers may approve a finite epoch plan ([Sprint 2](docs/sprints/sprint-2.md), [Sprint 3](docs/sprints/sprint-3.md)), with priorities, fallback work and release gates. It does not restrict unsolicited public contributions; coordinate them in issues.
 
 The tables in [docs/projects](docs/projects) are the task registry. The roadmap reader validates the dependency graph. An issue tracks discussion and ownership. If the two disagree, verify the merged evidence before changing state.
 

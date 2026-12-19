@@ -1,0 +1,100 @@
+{
+  "baseline": [
+    "A3.2",
+    "B2.1",
+    "B2.2",
+    "C2.2",
+    "C2.3",
+    "C4.2",
+    "E1.2",
+    "E2.1",
+    "F2.2",
+    "F3.1",
+    "H1.2",
+    "I1.2",
+    "I2.1",
+    "L2.3",
+    "R1.2",
+    "V1.2"
+  ],
+  "epochs": [
+    {
+      "goal": "Independently reproduce and establish actual-tag structured exchange and offline provisioning",
+      "tasks": [
+        "V2.1",
+        "C4.6",
+        "E3.1"
+      ]
+    },
+    {
+      "goal": "Freeze binary and negotiation interfaces; select recovery candidate and establish reusable entropy and network baselines",
+      "tasks": [
+        "C3.4",
+        "C4.7",
+        "R2.1",
+        "E1.3",
+        "I2.3"
+      ]
+    },
+    {
+      "goal": "Exercise binary files, response matching, dummy handoff and site-tunnel accounting",
+      "tasks": [
+        "C3.1",
+        "C4.8",
+        "E3.3",
+        "I2.4"
+      ]
+    },
+    {
+      "goal": "Compose coordination, voice tracing, storage contract, network scenarios, threshold checks and health conditioning",
+      "tasks": [
+        "C4.3",
+        "C3.5",
+        "L3.1",
+        "I2.5",
+        "R2.2",
+        "E2.3"
+      ]
+    },
+    {
+      "goal": "Test matched media and synthetic storage faults; compare networks, custody, groups and communications criteria",
+      "tasks": [
+        "C3.2",
+        "L3.4",
+        "I2.2",
+        "R3.1",
+        "C3.6",
+        "I3.3"
+      ]
+    },
+    {
+      "goal": "Measure synthetic coordination and group tradeoffs; verify hybrid fixture, restore archive, review composed software and account for encoding",
+      "tasks": [
+        "C4.4",
+        "C3.3",
+        "I3.1",
+        "R3.2",
+        "V2.3",
+        "B2.3"
+      ]
+    },
+    {
+      "goal": "Independently challenge provisioning and storage faults; conclude remote-access comparison",
+      "tasks": [
+        "V2.4",
+        "I3.4"
+      ]
+    },
+    {
+      "goal": "Integrate cross-use-case decisions including archive recovery",
+      "tasks": [
+        "I3.2"
+      ]
+    }
+  ],
+  "reserve": [
+    "H2.1",
+    "F3.2",
+    "B3.3"
+  ]
+}
