@@ -103,12 +103,13 @@ class Requests:
         if 'expired' in (meta.validity, meta.response_validity, *windows):
             self._closed.add(ref)
             raise ValueError('response window closed')
-        if 'time-unknown' in windows:
-            raise ValueError('outside known response window')
         interval = _usable_interval(trusted_interval)
         if meta.inconsistent_time or (interval is not None and any(
                 t is not None and t > interval[1] for t in (meta.creation, meta.sent))):
+            self._closed.add(ref)
             raise ValueError('inconsistent timestamps')
+        if 'time-unknown' in windows:
+            raise ValueError('outside known response window')
         fields = (Field(1, '!', _REPLY + meta.request + '\n' + body), Field(7, '!', ref))
         record = self._peer.send(fields)
         self._closed.add(ref)
