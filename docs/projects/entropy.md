@@ -22,7 +22,7 @@ Characterize throughput and shutdown conditions, including intermittent failures
 | --- | --- | --- | --- | --- |
 | E2.1 | done | E1.2 | [Health monitor](../../experiments/entropy/health.py) and [evidence](../../research/entropy/health.md) | Use deterministic traces to exercise startup, continuous checks, a stuck source, bias and restart. Report false alarms and an undetected fault. |
 | E2.2 | open | E2.1, D1.2 | `research/entropy/bench.md` | Record a disposable bench run with temperature, sampling rate, restart results, estimated usable rate and uncertainty. Publish aggregate evidence only. |
-| E2.3 | open | E1.3, E2.1 | `experiments/entropy/conditioning.py` | Compose synthetic streaming health/quarantine with reference extraction and an auditable batch ledger. Check whole staged-batch discard on alarm, interrupted/restarted batch and new identity, exact raw/conditioned/quarantined byte counts and no release after failed health. Do not estimate physical entropy or close E2.2. |
+| E2.3 | done | E1.3, E2.1 | [Batch ledger](../../experiments/entropy/conditioning.py) and [evidence](../../research/entropy/conditioning.md) | Compose synthetic streaming health/quarantine with reference extraction and an auditable batch ledger. Check whole staged-batch discard on alarm, interrupted/restarted batch and new identity, exact raw/conditioned/quarantined byte counts and no release after failed health. Do not estimate physical entropy or close E2.2. |
 
 ## E3 · Provision and replenish
 
