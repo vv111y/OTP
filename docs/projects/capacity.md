@@ -21,6 +21,7 @@ A proposed use case can fail a test before a device is built.
 | --- | --- | --- | --- | --- |
 | B2.1 | done | B1.2 | [Text workload profiles](../../workloads/messages.json) | Specify personal, small R&D team and emergency text scenarios. Give participants, distribution opportunities, daily payload, burst, deadline and a measurable rejection threshold in each. |
 | B2.2 | done | B2.1 | [Media profiles](../../workloads/media.json) and [accounting](../media-workloads.md) | Use one documented schema for three synthetic fixtures: file, voice and video. Specify bytes and time units, packetization, direction, coding rate, loss and quality/deadline assumptions. Distinguish public frame bytes and wire tags from fresh data and authentication secret consumption; state saved-frame versus fresh retry assumptions. Calculate per-direction frame and pad consumption and cross-check each fixture against the calculator with matching assumptions. Do not assume v1 can carry binary media. No field measurements assumed. |
+| B2.3 | open | B2.2, C3.4, C3.2 | `research/costs/encoded-workloads.md` | Use actual reviewed binary profile and voice/video trace accounting to recompute matched file/voice/video data and auth demand, including encoding, chunk headers, cancellation/feedback and maximum-record rounding. Preserve B2.2 estimates as baseline and reconcile differences with exact counts. No measured throughput or QoS claim. |
 
 ## B3 · Estimate field costs
 
@@ -28,7 +29,8 @@ Identify where provisioning dominates storage, labour, bandwidth or device cost.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| B3.1 | open | B2.2, E2.2 | `research/costs/replenishment.md` | Use measured entropy throughput to estimate replenishment time. Report usable throughput, copying time, number of pairs, labour and replenishment trips for two workloads. Vary the dominant cost. |
+| B3.1 | open | B2.2, E2.2, B3.3 | `research/costs/replenishment.md` | Use measured entropy throughput to estimate replenishment time with B3.3 model. Report usable throughput, copying time, number of pairs, labour and replenishment trips for two workloads. Vary the dominant cost; no substitute for measured throughput. |
 | B3.2 | open | B3.1, I2.2, C3.2 | `research/costs/comparison.md` | Compare the same workloads and deadlines across feasible options. Publish break-even assumptions and at least one case where a pad loses. |
+| B3.3 | open | B2.2 | `workloads/replenishment.py` | Implement a reusable dimensioned replenishment logistics model parameterized by usable entropy rate, copy rate, custody copies, pair count, refill threshold, labour and trip time. Check zero/insufficient rates, finite and exact hand-calculated cases for two workloads and show a sensitivity bound. Inputs illustrative, no measured throughput or cost credit; B3.1 remains measured. |
 
 [All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)
