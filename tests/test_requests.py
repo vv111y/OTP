@@ -17,6 +17,18 @@ def endpoints(limit=8, reverse=8):
 
 
 class RequestTests(unittest.TestCase):
+    def test_observed_clock_contradiction_closes_reply(self):
+        with endpoints() as (a, b, pair):
+            for field in (2, 3):
+                raw = pair.a.send((Field(1, '!', 'clock'), Field(field, '!', '7'),
+                                   Field(4, '!', '10'), Field(5, '!', 'device')))
+                ref = b.receive(raw).reference
+                with self.assertRaisesRegex(ValueError, 'inconsistent'):
+                    b.respond(ref, consent=True, trusted_interval=(6, 6))
+                with self.assertRaisesRegex(ValueError, 'no open request'):
+                    b.respond(ref, consent=True, trusted_interval=(8, 8))
+            self.assertEqual(pair.b.state()[1].slots, 0)
+
     def test_types_bidirectional_and_independent_allocation(self):
         with endpoints() as (a, b, pair):
             refs = []
