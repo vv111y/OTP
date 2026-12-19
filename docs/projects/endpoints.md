@@ -28,7 +28,7 @@ Publish a usable recovery path and explicit failure criteria for one scenario.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| H3.1 | open | H1.2, E3.1, C4.5 | `research/usability/protocol.md` | Predefine success, error and abandonment measures for pairing, long disuse, loss and reissue. Include accessibility and a stop rule for unsafe recovery. Preregister a fixture-agnostic protocol and scoring rubric before participant observations; specify actual setup parameters to fill in from H2.2/E3.2 before rehearsal. Any necessary change requires a versioned amendment before data collection. No participant evidence is claimed. |
+| H3.1 | done | H1.2, E3.1, C4.5 | [Preregistered protocol](../../research/usability/protocol.md) | Predefine success, error and abandonment measures for pairing, long disuse, loss and reissue. Include accessibility and a stop rule for unsafe recovery. Preregister a fixture-agnostic protocol and scoring rubric before participant observations; specify actual setup parameters to fill in from H2.2/E3.2 before rehearsal. Any necessary change requires a versioned amendment before data collection. No participant evidence is claimed. |
 | H3.2 | open | H3.1, C2.3, H2.2, E3.2 | `research/usability/results.md` | Run a dry rehearsal with synthetic messages on the measured setup with consenting operators, applying H3.1 preregistered measures. Record aggregate outcomes, missed warnings, false reassurance and redesign priorities. State the limits of the sample. |
 
 [All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)
