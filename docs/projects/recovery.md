@@ -11,7 +11,7 @@ Show why a site-loss guarantee can fail when sites share dependencies.
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | R1.1 | done | F1.2 | [Custody failure matrix](../../research/recovery/failure-matrix.md) | Tabulate two-of-two XOR and two-of-three threshold custody under single and paired loss or theft. Add a common backup provider and one corrupted share. Separate disclosure from recoverability. |
-| R1.2 | open | R1.1 | `experiments/recovery/xor.py` | Enumerate a tiny synthetic domain. Demonstrate uniform single-share distributions, exact reconstruction and the effect of losing either share. Include a deliberately biased control. |
+| R1.2 | done | R1.1 | [Exhaustive XOR witness](../../experiments/recovery/xor.py) and [evidence](../../research/recovery/xor.md) | Enumerate a tiny synthetic domain. Demonstrate uniform single-share distributions, exact reconstruction and the effect of losing either share. Include a deliberately biased control. |
 
 ## R2 · Validate a threshold design
 
