@@ -19,7 +19,7 @@ Determine whether the custody burden is justified independently for storage and 
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| I2.1 | open | I1.2, B2.1 | `research/infrastructure/storage.md` | Compare bulk pads with authenticated storage plus separate key custody for a synthetic disk or NAS. Count rewrites, snapshots, restores, theft exposure and retained key copies. |
+| I2.1 | done | I1.2, B2.1 | [Matched synthetic storage comparison](../../research/infrastructure/storage.md) | Compare bulk pads with authenticated storage plus separate key custody for a synthetic disk or NAS. Count rewrites, snapshots, restores, theft exposure and retained key copies. |
 | I2.2 | open | I1.2, B2.2 | `research/infrastructure/networks.md` | Model administration, a site tunnel and onward web traffic. Count peer changes, unattended restarts, bytes and provisioning trips. Identify the end of protection at each hop. |
 
 ## I3 · Publish decision guides
