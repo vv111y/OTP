@@ -1,0 +1,116 @@
+{
+  "task": "B2.2",
+  "synthetic": true,
+  "schema": "media-counts-1",
+  "rules": {
+    "cycle": "Repeat the same active period once each 86400000 ms day. No refill or cover traffic; one communicating pair, distinct directional data/authentication pools.",
+    "packetization": "Each direction emits one full packet per interval during its duration. Payload bytes equal coded bits/s times interval ms divided by 8000. File rate is an assumed payload throughput, not a codec rate.",
+    "retry": "Each initial lost packet has at most one repeat. Saved retry resends an unchanged frame; fresh retry re-protects the original payload using a distinct data interval and authentication slot. Both cost wire bytes. All repeat transmissions are assumed to arrive, with no further loss; abandoned reservations emit nothing but consume their full data and authentication material.",
+    "framing": "For count-only comparison, assume a hypothetical binary payload envelope with encrypted framing/padding and separate public header/tag. The numeric public and authentication cost assumptions borrow v1 text sizes and A1.2 estimate, not a binary-capable format or any security claim.",
+    "quality": "Unrecovered initial losses after the prescribed retries must not exceed the direction's limit. Deadline is a target for complete file transfer or individual media packet delivery; no relay time trace exists, so deadline attainment is not scored. File retry/control triggering is assumed, not modeled; no control traffic budgeted.",
+    "scope": "Synthetic demand, losses, scheduling and pool assumptions only. No measurements, cover, signaling, FEC, latency, jitter, retransmission timing, codec performance or secure transport."
+  },
+  "accounting": {
+    "public_header_bytes": 37,
+    "wire_tag_bytes": 16,
+    "encrypted_framing_bytes_per_packet": 8,
+    "auth_secret_bytes_per_fresh_slot": 4165,
+    "max_protected_packet_bytes": 4096
+  },
+  "pools": {
+    "data_bytes_per_direction": 400000000000,
+    "auth_bytes_per_direction": 50000000000
+  },
+  "scenarios": [
+    {
+      "id": "file",
+      "purpose": "One 10 GB forward file per day; complete file and no lost packets required.",
+      "directions": {
+        "a_to_b": {
+          "duration_ms": 10000000,
+          "coded_bits_per_second": 8000000,
+          "packet_interval_ms": 1,
+          "padding_bytes_per_packet": 0,
+          "initial_lost_packets": 100000,
+          "saved_retries": 75000,
+          "fresh_retries": 25000,
+          "abandoned_reservations": 1000,
+          "deadline_ms": 14400000,
+          "max_unrecovered_packets": 0
+        },
+        "b_to_a": {
+          "duration_ms": 0,
+          "coded_bits_per_second": 0,
+          "packet_interval_ms": 1,
+          "padding_bytes_per_packet": 0,
+          "initial_lost_packets": 0,
+          "saved_retries": 0,
+          "fresh_retries": 0,
+          "abandoned_reservations": 0,
+          "deadline_ms": 0,
+          "max_unrecovered_packets": 0
+        }
+      }
+    },
+    {
+      "id": "voice",
+      "purpose": "One hour two-way at 32 kbit/s, no retries for conversational latency; reverse direction deliberately exceeds 1% loss limit.",
+      "directions": {
+        "a_to_b": {
+          "duration_ms": 3600000,
+          "coded_bits_per_second": 32000,
+          "packet_interval_ms": 20,
+          "padding_bytes_per_packet": 8,
+          "initial_lost_packets": 1800,
+          "saved_retries": 0,
+          "fresh_retries": 0,
+          "abandoned_reservations": 200,
+          "deadline_ms": 150,
+          "max_unrecovered_packets": 1800
+        },
+        "b_to_a": {
+          "duration_ms": 3600000,
+          "coded_bits_per_second": 32000,
+          "packet_interval_ms": 20,
+          "padding_bytes_per_packet": 8,
+          "initial_lost_packets": 3600,
+          "saved_retries": 0,
+          "fresh_retries": 0,
+          "abandoned_reservations": 200,
+          "deadline_ms": 150,
+          "max_unrecovered_packets": 1800
+        }
+      }
+    },
+    {
+      "id": "video",
+      "purpose": "One hour two-way coded video at 5 Mbit/s forward and 2 Mbit/s reverse. 1% unrecovered-loss cap and brief packet deadline.",
+      "directions": {
+        "a_to_b": {
+          "duration_ms": 3600000,
+          "coded_bits_per_second": 5000000,
+          "packet_interval_ms": 2,
+          "padding_bytes_per_packet": 0,
+          "initial_lost_packets": 18000,
+          "saved_retries": 3000,
+          "fresh_retries": 1000,
+          "abandoned_reservations": 500,
+          "deadline_ms": 300,
+          "max_unrecovered_packets": 18000
+        },
+        "b_to_a": {
+          "duration_ms": 3600000,
+          "coded_bits_per_second": 2000000,
+          "packet_interval_ms": 2,
+          "padding_bytes_per_packet": 0,
+          "initial_lost_packets": 18000,
+          "saved_retries": 2000,
+          "fresh_retries": 0,
+          "abandoned_reservations": 500,
+          "deadline_ms": 300,
+          "max_unrecovered_packets": 18000
+        }
+      }
+    }
+  ]
+}

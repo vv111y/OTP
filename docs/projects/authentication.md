@@ -20,7 +20,7 @@ A synthetic receiver can reject replays and expired contexts while retaining val
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | A2.1 | done | A1.2, C1.2 | [Symbolic receiver](../../experiments/authentication/receiver.py) | Use a symbolic verifier. Model reorder, gaps, duplicate packets, invalid tags and an exhausted verification budget. Show the expected display decision for each. |
-| A2.2 | open | A2.1, L2.3 | `experiments/authentication/restart.py` | First exhibit stale replay acceptance and restored attempt budget under rollback. Then compare surviving debit and atomic spent records with uncertain-state refusal. Inject before debit, after debit before verification, after verification before commit, after commit before display and after display. Test invalid and interrupted checks, lost display and replay; retain debit without spending arbitrary data on unauthenticated input. Model only; no physical durability claim. |
+| A2.2 | done | A2.1, L2.3 | [Restart model](../../experiments/authentication/restart.py) and [evidence](../../research/authentication/restart.md) | First exhibit stale replay acceptance and restored attempt budget under rollback. Then compare surviving debit and atomic spent records with uncertain-state refusal. Inject before debit, after debit before verification, after verification before commit, after commit before display and after display. Test invalid and interrupted checks, lost display and replay; retain debit without spending arbitrary data on unauthenticated input. Model only; no physical durability claim. |
 
 ## A3 · Check a reference implementation
 

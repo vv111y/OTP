@@ -11,7 +11,7 @@ Every sensitive path has an owner and a failure response.
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | D1.1 | done | F1.2 | [Device data paths](../../hardware/design/data-flow.md) | Trace input to display, entropy to storage, provisioning, release and the return path. Mark trust crossings, persistent copies, power, debugging and update interfaces. Include a compromised relay. |
-| D1.2 | open | D1.1, H1.1 | `hardware/design/parts.md` | Compare two minimal architectures on trusted code, physical access, inspectability, power, cost, supply risks and replaceable components. Identify at least one missing measurement. |
+| D1.2 | done | D1.1, H1.1 | [Architecture comparison](../../hardware/design/parts.md) | Compare two minimal architectures on trusted code, physical access, inspectability, power, cost, supply risks and replaceable components. Identify at least one missing measurement. |
 
 ## D2 · Build isolated bench fixtures
 
