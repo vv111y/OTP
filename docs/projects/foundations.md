@@ -28,7 +28,7 @@ Publish a claim for one defined observation model and show where it fails.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| F3.1 | open | A1.2, A2.1, C1.2 | `research/proofs/transcript.md` | Limit the first proof to the existing two-party v1 transcript and one explicit observer. Enumerate public fields, length, timing and verification feedback; separate conditioned prior knowledge from new observations. State independence and retry assumptions, then derive a conditional claim or reproducible counterexample. List excluded channels; no operational secrecy claim. |
+| F3.1 | done | A1.2, A2.1, C1.2 | [Transcript claim](../../research/proofs/transcript.md) | Limit the first proof to the existing two-party v1 transcript and one explicit observer. Enumerate public fields, length, timing and verification feedback; separate conditioned prior knowledge from new observations. State independence and retry assumptions, then derive a conditional claim or reproducible counterexample. List excluded channels; no operational secrecy claim. |
 | F3.2 | open | F3.1, C2.2 | `research/proofs/metadata.md` | Use two synthetic conversations to compare observations with and without length hiding. Separate prior inference from incremental leakage. |
 
 [All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)
