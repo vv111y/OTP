@@ -21,6 +21,8 @@ What would it take to send a message that stays private even if every packet is 
 
 ## Run the experiments
 
+The [experimental software manifest](verification/experimental-release.md) identifies the tested revision, file checksums, offline controls and separate opt-in trials. The [remaining evidence requirements](PROJECT_STATE.md#evidence-needed-to-resume) list the equipment and independent reviews still needed.
+
 Python 3.11 or newer, standard library only. From a checkout of this repository, run the following commands offline.
 
 ```sh

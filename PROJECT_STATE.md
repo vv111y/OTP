@@ -2,6 +2,38 @@
 
 **Research only.** No operational design has been cleared. The [charter](PROJECT_CHARTER.md) covers the full programme. This page records the evidence available so far.
 
+## Sprint 3 · Offline work complete
+
+**81 of 98 tasks accepted.** The [experimental software manifest](verification/experimental-release.md) records the 80-task source revision, including all work through epoch 9. Its independent reproduction completes V3.3. That brings Sprint 3 to 39 of 56 assignments, including all six conditional software experiments. All three reserves are used. No assignment remains eligible with the current resources.
+
+Two tasks can start independently once equipment is available. **D2.1** needs an instrumented board to check which allocations survive a restart. **E2.2** needs a physical entropy source and measurement bench to estimate the usable rate. The [sprint preflight](docs/sprints/sprint-3.md#resource-dependent-completion-tail) records the available tooling and missing facilities. The software tests, loopback and simulated custody drills leave those gaps open.
+
+### Evidence needed to resume
+
+For each of these twelve rows, first complete its [prerequisites](ROADMAP.md). Confirm actual access and record the fixture or reviewer, revision, scope and evidence in the [project tracker](https://github.com/vv111y/OTP/issues) before dispatch. The last column lists all unfinished descendants, including indirect ones. Access alone does not meet the acceptance check.
+
+| Task | Required resource | Affected descendants |
+| --- | --- | --- |
+| D2.1 | Disposable board with observable commits, retained state and an independent byte-release observer | D2.2, E3.2, L3.2, H2.2, L3.3, D3.1, H3.2, V2.2, D3.2, D3.3, D3.4, V3.1, V3.2 |
+| E2.2 | Characterized physical source with sampling, temperature and restart instrumentation | E3.2, B3.1, B3.2, D3.1, H3.2, D3.2, D3.3, D3.4, V3.1, V3.2 |
+| D2.2 | Tested board with dedicated local input, display and constrained relay | H2.2, D3.1, H3.2, V2.2, D3.2, D3.3, D3.4, V3.1, V3.2 |
+| E3.2 | Tested device pair, disposable material and consenting handoff operators | D3.1, H3.2, D3.2, D3.3, D3.4, V3.1, V3.2 |
+| L3.2 | Selected medium, instrumented power interruption at persistence boundaries and an independent release observer | L3.3, D3.1, V2.2, D3.2, D3.3, D3.4, V3.1, V3.2 |
+| H2.2 | Phone or desktop lab with operator consent, tested relay and controlled capture settings | H3.2, V2.2, D3.4, V3.1, V3.2 |
+| H3.2 | Consenting operators on the measured setup using the preregistered H3.1 protocol | V3.1, V3.2 |
+| V2.2 | Named measured build with access to replay all four integrated failure cases | V3.1, V3.2 |
+| D3.2 | Selected board toolchain and exact clean firmware build inputs | D3.3, D3.4, V3.1, V3.2 |
+| D3.3 | Assembled documented board with local I/O, relay and disposable test inputs | D3.4, V3.1, V3.2 |
+| D3.4 | Independent second physical build and reviewer for boot, update and debug checks | V3.1, V3.2 |
+| V3.1 | Independent mathematical, software, physical and usability reviewers with named revisions and scope | V3.2 |
+
+Five more rows can proceed once their evidence exists, without another resource confirmation.
+
+- **B3.1** needs E2.2 usable-rate measurements. **B3.2** can then compare matched field costs and deadlines. The hypothetical B3.4 examples supply assumptions only.
+- **L3.3** needs L3.2 results on the chosen storage medium to assess residual copies.
+- **D3.1** needs the D2.2, E3.2 and L3.3 results before committing to a board design.
+- **V3.2** needs V3.1 specialist review and B3.2 field comparisons. The software manifest and decision guides leave operational approval open.
+
 ## Evidence by subproject
 
 | Work | What exists | What remains untested |
@@ -28,6 +60,7 @@
 | V2.1 · Independent reproduction | [Four independently derived records](verification/interoperability.md) matched both text peers. Detached diagnostic edits left allocation and replay decisions unchanged in the tested sequence. | Host compromise, persistent state and cross-language interoperability |
 | V2.3 · Structured and binary records | [Independent reproduction at d662cb8](verification/structured-boundaries.md) matched the wire bytes and accounting for structured messages and a 3,025-byte file delivered tail first. Both simulated interruptions left the action uncertain. | Child process loss, durable checkpoints and real external effects |
 | V2.4 · Handoff and restart | [Independent checks at dfb4583](verification/software-fault-boundaries.md) halted on stale and mixed images and all six uncertain writes. Rolling back the authority too repeated slot 1, bytes [2,6), debit 2 and display 1. Changing the passive log did not change the decisions. | Physical handoff, power loss, media residue and integrated V2.2 assurance |
+| V3.3 · Software inventory | [Clean revision 27b734a](verification/experimental-release.md) reproduced all 282 Python tests. Separate disposable runs verified the six local SSH cases, threshold and site-loss checks and archive restoration. | Physical and usability evidence, independent specialist reviews and operational approval |
 | C4.1 · Message profile | [Canonical inner UTF-8 spec](specs/communications/message-profile.md): immutable provisioned context/profile binding, bounded fields, extension handling and time units; [size witness](tests/test_message_profile_spec.py) confirms 4,076-byte content-only limit inside 4,096-byte v1 payload. | Parser and synthetic integration in C4.2; actual tags in C4.6. Durable mapping history remains |
 | C4.5 · Recipient semantics | [Expiry and action policy](specs/communications/message-semantics.md) with [interval arithmetic witness](tests/test_message_semantics_spec.py): inclusive whole-interval classification, separate chronology warning/action veto, explicit absent expiry and unknown time, unchanged core refusal/commit. | Synthetic post-commit integration in C4.2; trusted clock evidence and action workflow remain |
 | C4.2 · Structured integration | [Canonical codec and post-commit adapter](reference/communications/message.py), [evidence](research/communications/message.md): old profile remains literal, expiry and uncertainty block time-dependent action, malformed/unknown-required payloads retain spent state and debit without presentation; edited metadata needs fresh material | Trustworthy time and provisioning, external presentation/action and durable workflow |
@@ -174,5 +207,6 @@ Run `python3 -m experiments.lifecycle.search`. Through six events, the split des
 - [Epoch 7 and final reserve](https://github.com/vv111y/OTP/issues/76) accepted V2.4 and I3.4 with B3.3 in the spare slot after separate reviews. The supervisor matched all 192 input files to the pinned GitHub tree and checked 2,618 interruption schedules under four observer variants, 12 loss notifications, 1,024 site pack sizes and 11,232 refill cases. 78/98 complete, 36/56 in Sprint 3, 276 Python tests. Epoch 8 opens with I3.2. B3.4 now has its inputs for epoch 9. V3.3 follows the accepted offline work. The 17 resource-dependent assignments remain open.
 - [Epoch 8](https://github.com/vv111y/OTP/issues/78) accepted I3.2 after separate review. The supervisor checked 306 storage histories, 1,024 site pack sizes and the personal message budget, then repeated the isolated backup restore and rotation. 79/98 complete, 37/56 in Sprint 3, 276 Python tests. Epoch 9 opens with B3.4.
 - [Epoch 9](https://github.com/vv111y/OTP/issues/80) accepted B3.4 after independent review. The supervisor recomputed fresh bytes from the raw schedules, checked 14,400 media and 5,376 network estimates and tested both sides of the file boundary. 80/98 complete, 38/56 in Sprint 3, 282 Python tests. V3.3 is the last offline assignment. Use the merged revision for its independent inventory.
+- [Epoch 10](https://github.com/vv111y/OTP/issues/82) accepted V3.3 after independent reproduction and separate review. All 202 files matched the published tree before and after supervisor verification. The last three epochs each had one released assignment and no reserves. Epoch 9 was claimed 40 seconds after [PR #79](https://github.com/vv111y/OTP/pull/79) merged. Epoch 10 was claimed 38 seconds after [PR #81](https://github.com/vv111y/OTP/pull/81) merged. These elapsed gaps include waiting for main CI and rechecking the queue. Two worker slots remained unused under the ranked plan. Further dispatch stops at the [resource requirements](#evidence-needed-to-resume).
 
 Use `python3 epochs.py docs/sprints/sprint-3.json` for managed work. Run `python3 roadmap.py --ready` for the live dependency view and check issue ownership before claiming work.
