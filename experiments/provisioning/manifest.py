@@ -154,6 +154,11 @@ class Ledger:
         self._stage(batch)
         self._stop(batch)
 
+    def retire(self, batch):
+        if self.status(batch) != 'active':
+            raise Refused('expected active batch')
+        self._stop(batch)
+
     def lose(self, device):
         if not _label(device):
             raise Refused('invalid device')
