@@ -42,4 +42,6 @@ For example, **L → L2 → L2.1** means allocation and retirement → copy a li
 
 An `open` task becomes ready when all of its listed prerequisites are `done`. `active` means someone is working on it. `hold` records a dependency that cannot be satisfied by another row, such as unavailable equipment or a failed design assumption. Record the reason and reopening condition in the associated issue. A milestone is complete when its checks have been met and all its rows are done.
 
+The [Sprint 2 epoch pilot](docs/sprints/sprint-2.md) adds approved priority lists on top of this readiness graph. Run `python3 epochs.py docs/sprints/sprint-2.json` for the current pilot queue when that sprint is authorized.
+
 The queue reports dependency readiness. Check [current issues](https://github.com/vv111y/OTP/issues) for work in progress before starting. The reader runs offline and does not assign work. See [coordination instructions](CONTRIBUTING.md) and [component interfaces](docs/architecture.md).

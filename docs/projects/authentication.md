@@ -20,7 +20,7 @@ A synthetic receiver can reject replays and expired contexts while retaining val
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | A2.1 | done | A1.2, C1.2 | [Symbolic receiver](../../experiments/authentication/receiver.py) | Use a symbolic verifier. Model reorder, gaps, duplicate packets, invalid tags and an exhausted verification budget. Show the expected display decision for each. |
-| A2.2 | open | A2.1, L2.3 | `experiments/authentication/restart.py` | Inject failure between verification, recording and display. Exhibit a stale acceptance under rollback and test fail-closed recovery without burning arbitrary ranges on unauthenticated input. |
+| A2.2 | open | A2.1, L2.3 | `experiments/authentication/restart.py` | First exhibit stale replay acceptance and restored attempt budget under rollback. Then compare surviving debit and atomic spent records with uncertain-state refusal. Inject before debit, after debit before verification, after verification before commit, after commit before display and after display. Test invalid and interrupted checks, lost display and replay; retain debit without spending arbitrary data on unauthenticated input. Model only; no physical durability claim. |
 
 ## A3 · Check a reference implementation
 
@@ -28,7 +28,7 @@ A second reader can reproduce the tag calculations and assess the stated bound.
 
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
-| A3.1 | open | A2.2, F3.1 | `reference/authentication/vectors.json` | Publish synthetic positive and negative vectors with source, parameters and intermediate values. Include empty and maximum lengths and a changed header. |
-| A3.2 | open | A3.1 | `reference/authentication/tags.py` | Generate and verify tags over the published vectors. Compare to an independent calculation. Fail tests on altered fields, secret-domain crossover and any release before verification. |
+| A3.1 | open | A2.2, F3.1 | `reference/authentication/vectors.json` | Publish synthetic positive and negative vectors using A1.2 parameters and bit order, with independently checkable intermediate values. Include one-byte and 4096-byte valid ciphertexts, empty-input structural refusal and a changed header; do not change v1 limits. |
+| A3.2 | open | A3.1 | `reference/authentication/tags.py` | Generate and verify tags over A3.1 vectors with an independent calculation. Reject altered authenticated fields and test independent directional, context and purpose domains. Use a receiver integration witness for pre-verification release, not a tag-only test. No operational security claim. |
 
 [All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)
