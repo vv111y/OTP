@@ -4,6 +4,8 @@
 
 Read the project status in README.md and PROJECT_STATE.md. Recover the current branch, relevant issue and competing changes before editing. Use the requested task ID when supplied. When asked to select work, use `python3 roadmap.py --ready` and check issue ownership. Read `python3 roadmap.py TASK_ID`, the indicated subproject page and only the relevant dependencies. Treat a broad milestone as a planning request until its component tasks are clear.
 
+During an explicitly approved epoch sprint, use its [dispatch plan](docs/sprints/sprint-2.md) instead of unrestricted ready-task selection. The supervisor assigns from the released queue or reserve after checking remote ownership. Workers may not widen the queue or split tasks without senior review. The general roadmap remains available to independent public contributors.
+
 A worker owns one task, its primary output, associated evidence and narrowly related tests. If asked to coordinate a larger change, partition it by output and dependency. Assign a single integrator to shared documents. Independent work can run in parallel. Keep every public artifact independent of personal circumstances and private data.
 
 ## Verify

@@ -20,7 +20,7 @@ A proposed use case can fail a test before a device is built.
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | B2.1 | done | B1.2 | [Text workload profiles](../../workloads/messages.json) | Specify personal, small R&D team and emergency text scenarios. Give participants, distribution opportunities, daily payload, burst, deadline and a measurable rejection threshold in each. |
-| B2.2 | open | B2.1 | `workloads/media.json` | Add file, voice and video profiles with packet size, direction, coding rate, loss and quality assumptions. Cross-check one against the calculator. |
+| B2.2 | open | B2.1 | `workloads/media.json` | Use one documented schema for three synthetic fixtures: file, voice and video. Specify bytes and time units, packetization, direction, coding rate, loss and quality/deadline assumptions. Distinguish public frame bytes and wire tags from fresh data and authentication secret consumption; state saved-frame versus fresh retry assumptions. Calculate per-direction frame and pad consumption and cross-check each fixture against the calculator with matching assumptions. Do not assume v1 can carry binary media. No field measurements assumed. |
 
 ## B3 · Estimate field costs
 
