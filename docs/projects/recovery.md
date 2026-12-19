@@ -29,6 +29,6 @@ A second operator can follow the procedure without restoring communication state
 | Task | State | Needs | Output | Acceptance check |
 | --- | --- | --- | --- | --- |
 | R3.1 | done | R2.2 | [Lost-site procedure](../../research/recovery/drill.md) and [offline drill](../../experiments/recovery/drill.mjs) | Document isolated reconstruction, operator checks, reissue and retirement. Simulate a lost site and show why old shares remain a risk. |
-| R3.2 | open | R3.1, I2.1 | `research/recovery/restore.md` | Restore a dummy archive and verify content and key rotation. Show the archive, backup images and recovery steps exclude live pad material and its counters. |
+| R3.2 | done | R3.1, I2.1 | [Archive restoration](../../research/recovery/restore.md) and [fixture](../../experiments/recovery/restore.py) | Restore a dummy archive and verify content and key rotation. Show the archive, backup images and recovery steps exclude live pad material and its counters. |
 
 [All subprojects](../../ROADMAP.md) · [Contribution guide](../../CONTRIBUTING.md)
