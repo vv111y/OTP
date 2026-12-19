@@ -1,6 +1,6 @@
 # Sprint 2 · Epoch dispatch pilot
 
-Prepared against the [Sprint 1 baseline](../../PROJECT_STATE.md) after independent reviews of all 51 unfinished rows. This plan takes effect only when a maintainer starts Sprint 2. It does not extend Sprint 1 or schedule work. The [charter](../../PROJECT_CHARTER.md) remains the mandate.
+Prepared against the [Sprint 1 baseline](../../PROJECT_STATE.md) after independent reviews of all 51 unfinished rows. Sprint 2 is authorized as of 18 December 2026, after the [Sprint 1 closeout](../../PROJECT_STATE.md#sprint-1-closeout--18-december-2026). The finite overnight pilot winds down at 09:30 and ends with review only at 10:30 on 19 December (America/Toronto). It does not extend Sprint 1. The [charter](../../PROJECT_CHARTER.md) remains the mandate.
 
 ## Approved queue
 
