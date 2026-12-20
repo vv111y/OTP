@@ -1,6 +1,6 @@
 # Contributing to OTP
 
-A contribution can challenge a claim, reproduce a measurement, improve an implementation or show why a design is impractical. The original software and documentation use the [MIT license](LICENSE). Submit only material you have the right to share under those terms. Identify the licenses of third-party artifacts and link to material that cannot be redistributed.
+A contribution can challenge a claim, reproduce a measurement, improve an implementation or show why a design is impractical. The original software and documentation use the [MITNC-1.0 license](LICENSE). Submit only material you have the right to share under those terms. Identify the licenses of third-party artifacts and link to material that cannot be redistributed.
 
 ## One change at a time
 
