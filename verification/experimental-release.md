@@ -9,7 +9,7 @@
 | [vv111y/OTP revision](https://github.com/vv111y/OTP/commit/27b734aec1414df45c7f0187aff115c0e274fb598229eba9a6cf41c6825c7042) | `27b734aec1414df45c7f0187aff115c0e274fb598229eba9a6cf41c6825c7042` |
 | Git tree (SHA-256) | `76000d94d14115ef034341892e7cccbefbd4539b8197fc613f7ce0362cc9986a` |
 | [File digests](experimental-release.sha256) | 202 files including 93 Python files, three JavaScript modules and five JSON inputs. This report and its list postdate that tree. |
-| Ownership | Original software, synthetic fixtures and documentation by OTP contributors, © 2026, [MIT](../LICENSE). Retain the notice. Referenced works and separately supplied tools retain their own terms. |
+| Ownership | Original software, synthetic fixtures and documentation by OTP contributors, © 2026, [MIT at the pinned revision](https://github.com/vv111y/OTP/blob/27b734aec1414df45c7f0187aff115c0e274fb598229eba9a6cf41c6825c7042/LICENSE). Retain the notice. Referenced works and separately supplied tools retain their own terms. |
 | [Sprint 3](../docs/sprints/sprint-3.md) | 80 of 98 tasks done at this revision, including 38 of 39 offline assignments in this sprint. All six conditional branches had evidence. Accepting V3.3 leaves 17 tasks open. |
 
 The supervisor matched all files to upstream blobs. I made a separate, clean temporary copy from that snapshot, ran the existing software and controls without edits, then recomputed the Git tree from file bytes, modes and names. It matched. I wrote none of the software or tests evaluated here.

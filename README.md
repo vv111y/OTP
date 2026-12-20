@@ -4,7 +4,7 @@
 
 What would it take to send a message that stays private even if every packet is recorded and the observer eventually has unlimited computing power? The mathematics of the ideal one-time pad answers one part. This project investigates the rest, from generating secret material to deciding what a person can safely read on a screen.
 
-[Charter](PROJECT_CHARTER.md) · [Roadmap](ROADMAP.md) · [Current results](PROJECT_STATE.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Charter](PROJECT_CHARTER.md) · [Roadmap](ROADMAP.md) · [Current results](PROJECT_STATE.md) · [Contribute](CONTRIBUTING.md) · [MITNC-1.0](LICENSE)
 
 > **Experimental.** The current programs model allocation, capacity, framing and receiver decisions. They cannot protect a conversation. Keep real keys, pads and private messages out of the repository.
 
@@ -49,4 +49,4 @@ python3 roadmap.py L2.1
 
 Contributions can be a proof, counterexample, cost model, specification, implementation, hardware measurement or independent reproduction. A well-supported result against using a one-time pad for an application is welcome. Read the [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md) before sharing data.
 
-The software and original documentation are available under the [MIT license](LICENSE).
+The software and original documentation are available under [MITNC-1.0](LICENSE) (source-available). Earlier revisions distributed under MIT retain their original license; this change does not alter third-party licensing.

@@ -1,6 +1,6 @@
 # OTP research charter
 
-**Public, open-source research and engineering · Founded 18 December 2026 · [MIT](LICENSE)**
+**Public, source-available research and engineering · Founded 18 December 2026 · [MITNC-1.0](LICENSE)**
 
 ## Mission
 
